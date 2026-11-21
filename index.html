@@ -1926,21 +1926,17 @@
         statusBox.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span>Locating active cloud endpoint...</span></div>';
       }
 
-      const STATE_API = 'https://api.github.com/repos/bandajairaj2k5/portfolio/contents/cloud.json?ref=cloud-state';
+      const minuteBucket = Math.floor(Date.now() / 60000);
+      const STATE_API = 'https://raw.githubusercontent.com/bandajairaj2k5/portfolio/cloud-state/cloud.json?t=' + minuteBucket;
       let cloudData = null;
       let lastUpdatedText = 'Unknown';
 
       try {
         const res = await fetch(STATE_API, {
           method: 'GET',
-          headers: { 'Accept': 'application/vnd.github.raw' },
           cache: 'no-cache'
         });
 
-        if (res.status === 403) {
-          handleCloudError('GitHub API rate limit reached. Please wait a minute before retrying.', lastUpdatedText, false);
-          return;
-        }
         if (!res.ok) {
           handleCloudError('Unable to retrieve cloud state (HTTP ' + res.status + ').', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
           return;
@@ -1990,9 +1986,10 @@
           if (statusBox) {
             statusBox.style.background = 'rgba(0, 255, 136, 0.1)';
             statusBox.style.border = '1px solid rgba(0, 255, 136, 0.4)';
-            statusBox.innerHTML = '<div style="color:var(--success);">Server online! Redirecting...</div>';
+            statusBox.innerHTML = '<div style="color:var(--success);">Server online! Opening My Cloud...</div>';
           }
-          window.location.assign(normalizedUrl);
+          sessionStorage.setItem('cloud_api_base', normalizedUrl);
+          window.location.assign('cloud/index.html');
           return;
         } else {
           handleCloudError('Phone offline or restarting', lastUpdatedText, autoRetryCount < 3, autoRetryCount);

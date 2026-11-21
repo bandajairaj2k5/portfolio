@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Photos &amp; Videos — My Cloud</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --card-bg: rgba(18, 18, 28, 0.9);
+      --accent-cyan: #00f0ff;
+      --accent-pink: #ff0055;
+      --border-subtle: rgba(0, 240, 255, 0.2);
+    }
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      color: #f0f4f8;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cloud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(10, 10, 15, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .brand-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-nav {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover, .btn-nav.active {
+      color: var(--accent-cyan);
+      border-color: var(--border-subtle);
+      background: rgba(0, 240, 255, 0.08);
+    }
+    .main-content {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+      box-sizing: border-box;
+    }
+    /* Floating Action Button for Upload */
+    .upload-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      color: #0a0a0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      border: none;
+      box-shadow: 0 4px 20px rgba(0, 240, 255, 0.4);
+      cursor: pointer;
+      z-index: 90;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .upload-fab:hover {
+      transform: scale(1.08);
+      background: #38f4ff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cloud-header">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="brand-title">
+        <span style="color:var(--accent-pink);">&lt;/&gt;</span> MY CLOUD
+      </a>
+      <div style="display:flex; gap:6px;">
+        <button id="tab-photos-btn" class="btn-nav active">Photos</button>
+        <button id="tab-trash-btn" class="btn-nav">Trash</button>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-nav">← Hub</a>
+      <a href="../#music" class="btn-nav">Portfolio</a>
+      <button onclick="handleLock()" class="btn-nav" style="color:#ff6b81;">Lock</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="photos-container"></div>
+    <div id="trash-container" class="hidden"></div>
+  </main>
+
+  <!-- Upload FAB & Hidden File Input -->
+  <button id="cloud-upload-fab" class="upload-fab" aria-label="Upload Media">+</button>
+  <input type="file" id="cloud-file-input" multiple accept="image/*,video/*" style="display:none;" />
+
+  <!-- Upload Drawer -->
+  <div id="cloud-upload-drawer" class="upload-drawer hidden">
+    <div class="upload-drawer-header p-3 border-b border-subtle flex justify-between items-center bg-surface">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-xs uppercase tracking-wider">Media Uploads</span>
+        <span id="upload-active-count" class="text-2xs text-muted font-mono">0 active</span>
+      </div>
+      <button id="upload-drawer-close" class="icon-btn-sm" aria-label="Close drawer">&times;</button>
+    </div>
+    <div id="upload-tasks-list" class="p-3 max-h-64 overflow-y-auto"></div>
+  </div>
+
+  <!-- Drag and drop overlay -->
+  <div id="cloud-drop-overlay" class="cloud-drop-overlay hidden">
+    <div class="drop-message">
+      <div style="font-size: 48px; margin-bottom: 12px;">📁</div>
+      <div class="text-lg font-bold">Drop photos or videos to upload</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getAuthToken, lockCloud } from './js/api.js';
+    import { renderPhotosView } from './js/photosView.js';
+    import { renderTrashView } from './js/trashView.js';
+    import { uploadManager } from './js/uploadManager.js';
+
+    window.handleLock = lockCloud;
+
+    // Guard route: must have auth token
+    const token = getAuthToken();
+    if (!token) {
+      window.location.assign('index.html');
+    }
+
+    const photosContainer = document.getElementById('photos-container');
+    const trashContainer = document.getElementById('trash-container');
+    const tabPhotosBtn = document.getElementById('tab-photos-btn');
+    const tabTrashBtn = document.getElementById('tab-trash-btn');
+
+    tabPhotosBtn.addEventListener('click', () => {
+      tabPhotosBtn.classList.add('active');
+      tabTrashBtn.classList.remove('active');
+      photosContainer.classList.remove('hidden');
+      trashContainer.classList.add('hidden');
+    });
+
+    tabTrashBtn.addEventListener('click', () => {
+      tabTrashBtn.classList.add('active');
+      tabPhotosBtn.classList.remove('active');
+      trashContainer.classList.remove('hidden');
+      photosContainer.classList.add('hidden');
+      renderTrashView(trashContainer);
+    });
+
+    // Initialize views & upload manager
+    uploadManager.init();
+    renderPhotosView(photosContainer);
+  </script>
+
+</body>
+</html>

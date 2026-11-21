@@ -169,15 +169,41 @@ async function main() {
       }
     }
 
-    const safePath = pathname === '/' ? path.join(__dirname, 'index.html') : path.join(__dirname, pathname.replace(/^\//, ''));
-    const normalizedPath = path.normalize(safePath);
-    if (!normalizedPath.startsWith(__dirname)) {
+    const targetFile = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const safePath = path.resolve(__dirname, targetFile);
+    const rel = path.relative(__dirname, safePath);
+
+    // 1. Path traversal check using path.relative()
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;
     }
 
-    await serveStaticFile(res, normalizedPath);
+    // 2. Block dotfiles (files or directories starting with .)
+    const segments = rel.split(/[/\\]/);
+    if (segments.some((seg) => seg.startsWith('.'))) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden');
+      return;
+    }
+
+    // 3. Serve only allowlist: index.html, 404.html, assets/*, data/*, cloud/*
+    const normalizedRel = rel.replace(/\\/g, '/');
+    const isAllowed =
+      normalizedRel === 'index.html' ||
+      normalizedRel === '404.html' ||
+      normalizedRel.startsWith('assets/') ||
+      normalizedRel.startsWith('data/') ||
+      normalizedRel.startsWith('cloud/');
+
+    if (!isAllowed) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden');
+      return;
+    }
+
+    await serveStaticFile(res, safePath);
   });
 
   server.listen(port, () => {
