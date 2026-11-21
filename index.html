@@ -1049,6 +1049,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certs">Certs</a></li>
       <li><a href="#resume">Resume</a></li>
+      <li><a href="#music">My Cloud</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#bunny-storage" onclick="openBunnyStorageModal(event)" style="color:var(--accent);font-weight:bold;">🔒 My Cloud</a></li>
     </ul>
@@ -1291,11 +1292,30 @@
     </div>
   </section>
 
+  <!-- My Cloud -->
+  <section id="music" class="section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">06 // CLOUD SUBSYSTEM</span>
+        <h2 class="section-title">My.<span class="accent">Cloud</span></h2>
+        <p class="section-desc">Personal cloud hosting Music, Photos & Videos on an old Android phone via Flask/Waitress/Cloudflare.</p>
+      </div>
+      <div style="max-width: 580px; margin: 0 auto; text-align: center; padding: 32px 24px; background: rgba(18, 18, 28, 0.7); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);">
+        <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 24px; line-height: 1.6;">
+          Personal cloud hosting Music, Photos & Videos on an old Android phone via Flask/Waitress/Cloudflare. Features offline PWA, chunked uploads, EXIF timeline, and RBAC.
+        </p>
+        <a href="https://bandajairaj2k5.github.io/music/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 12px 28px; font-size: 13px; letter-spacing: 1.5px;">
+          <span aria-hidden="true">▶</span> LAUNCH MY CLOUD
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section id="contact" class="section section-dark reveal">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">06 // CONTACT</span>
+        <span class="section-tag">07 // CONTACT</span>
         <h2 class="section-title">Ping.<span class="accent">Me</span></h2>
       </div>
       <div class="contact-grid">
@@ -1552,10 +1572,10 @@
         detail: {
           overview: 'Designed and built a quadcopter flight controller end to end — covering schematic design, PCB layout, and bare-metal firmware bring-up. Tested flight control logic and sensor integration on physical hardware.',
           problem: 'Commercial flight controllers are pre-built black boxes. Designing a custom flight controller requires solving hardware schematic design, PCB bring-up, real-time sensor processing, and motor output mixing.',
-          solution: 'Engineered a custom hardware board with an STM32 MCU and IMU sensor, wrote firmware routines for sensor reading and attitude calculation, and verified motor control signals directly on hardware.',
+          solution: 'Engineered a custom hardware board with an STM32 MCU and IMU sensor, wrote firmware routines for sensor reading and motor mixing, and verified motor control signals directly on hardware.',
           hardware: ['STM32 Microcontroller', 'IMU (Accelerometer + Gyroscope)', 'Custom PCB', 'ESCs & Motors', 'LiPo Battery'],
           software: ['Embedded C / C++', 'PCB Design Software', 'Bare-Metal Drivers', 'PWM Generation', 'Sensor Interfacing'],
-          challenges: 'Noise reduction on IMU readings and ensuring precise timing loops for motor output without hardware control overhead.',
+          challenges: 'Handling sensor data acquisition and ensuring precise timing loops for motor output without hardware control overhead.',
           results: 'Successfully brought up the physical PCB and validated firmware response and motor mixing on hardware.',
           learned: 'End-to-end hardware development lifecycle: from schematic capture and board layout to low-level firmware bring-up and physical verification.'
         }
@@ -1623,13 +1643,13 @@
         tags: ['ESP32', 'C++', 'Ultrasonic Sensor', 'Servo Motor', 'Processing'],
         detail: {
           overview: 'Constructed a 180° spatial radar scanner by sweeping an ultrasonic distance sensor on a servo motor powered by ESP32 in C++, with noise filtering for distance-vs-angle visualization.',
-          problem: 'Ultrasonic echo noise, mechanical servo vibration, and timing jitter degrade distance measurement accuracy.',
-          solution: 'Implemented precise pulse timing and software filtering for ultrasonic echo signals while coordinating angular servo stepping.',
+          problem: 'Sensor noise, mechanical servo vibration, and timing jitter degrade distance measurement accuracy.',
+          solution: 'Implemented precise pulse timing and distance readings while coordinating angular servo stepping.',
           hardware: ['ESP32', 'HC-SR04 Ultrasonic Sensor', 'SG90 Servo Motor', 'Jumper Wires'],
-          software: ['C++', 'Pulse Timing', 'Servo Library', 'Filter Algorithms'],
+          software: ['C++', 'Pulse Timing', 'Servo Library'],
           challenges: 'Overcoming sensor false-positives caused by acoustic reflection angles and electrical servo noise.',
           results: 'Reliable 180° spatial distance-vs-angle scan with smooth visual tracking.',
-          learned: 'Time-of-flight acoustic sensing, noise filtering techniques, and synchronous actuation and sensing loops.'
+          learned: 'Time-of-flight acoustic sensing, timing calibration, and synchronous actuation and sensing loops.'
         }
       },
       {
@@ -1641,13 +1661,13 @@
         tags: ['ESP32', 'Blynk', 'IoT', 'Relay Control', 'Wi-Fi'],
         detail: {
           overview: 'Built a home automation system around ESP32 enabling remote appliance control and status monitoring over Wi-Fi via the Blynk mobile application.',
-          problem: 'Controlling electrical appliances reliably over wireless networks with feedback status reporting and safety.',
+          problem: 'Controlling electrical appliances reliably over wireless networks with feedback status reporting.',
           solution: 'Implemented ESP32 firmware listening to Blynk cloud updates, toggling GPIO channels connected to relay driver stages, and verifying network reconnect behavior.',
           hardware: ['ESP32 Dev Board', '4-Channel Relay Module', 'Power Supply', 'Jumper Wires'],
           software: ['Embedded C / C++', 'Blynk IoT Library', 'Wi-Fi Stack'],
           challenges: 'Handling network dropouts gracefully without altering current relay states during reconnect.',
           results: 'Tested and verified reliable remote monitoring and appliance switching over Wi-Fi.',
-          learned: 'Relay driver circuit safety, network state synchronization, and reliable IoT firmware design.'
+          learned: 'Relay switching control, network state synchronization, and reliable IoT firmware design.'
         }
       },
       {
@@ -1661,7 +1681,7 @@
           overview: 'Repurposed an old Android phone into an always-on server environment using Termux, Python, and SQLite. Built an automated job-search pipeline that queries, scores, filters listings, and delivers notifications via a Telegram bot.',
           problem: 'Unused hardware often goes to waste, while hosting custom background automation tools on cloud VMs incurs continuous hosting costs.',
           solution: 'Leveraged Termux Linux environment on Android to run a Python daemon, SQLite database, scheduled cron pipelines, and Telegram Bot API integration.',
-          hardware: ['Android Smartphone (Moto G3 / Termux Environment)', 'Power Supply'],
+          hardware: ['Android Smartphone (Termux Environment)', 'Power Supply'],
           software: ['Python 3', 'Termux Linux', 'SQLite', 'Telegram Bot API', 'REST APIs'],
           challenges: 'Managing Android OS battery optimization and background process killing to ensure 24/7 uptime.',
           results: 'Low-footprint, 24/7 server running automated pipelines and Telegram bot delivery with zero cloud hosting cost.',
