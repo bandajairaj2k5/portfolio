@@ -10,11 +10,17 @@ __pycache__/
 *.pyc
 
 # BUNNY CLOUD local files & databases
+*.db
+*.db-journal
 server/*.db
 server/bunny_cloud.db
+backups/
+deploy.local.ps1
 BUNNY_CLOUD/
 BUNNY_CLOUD_SYNC/
 *.log
 cloudflared.exe
 cloudflared
+scratch/
+*.docx
 

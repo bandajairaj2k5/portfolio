@@ -818,210 +818,7 @@
       .nav-toggle { display: block; }
       .hero-specs { flex-direction: column; gap: 12px; align-items: center; }
       .hero-cta { flex-direction: column; align-items: center; }
-    /* BUNNY CLOUD STYLES */
-    .bunny-cloud-modal {
-      max-width: 900px;
-      width: 95%;
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
-      border-radius: 8px;
-      padding: 24px;
-      color: var(--text);
-    }
-    .bunny-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .bunny-logo {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-    }
-    .bunny-badge {
-      font-size: 10px;
-      padding: 3px 8px;
-      border: 1px solid var(--secondary);
-      color: var(--secondary);
-      border-radius: 4px;
-      margin-left: 10px;
-    }
-    .bunny-badge.online {
-      border-color: var(--success);
-      color: var(--success);
-    }
-    .bunny-desc {
-      font-size: 13px;
-      color: var(--text-dim);
-      margin-bottom: 20px;
-    }
-    .bunny-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .bunny-form .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .bunny-form label {
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: var(--accent);
-    }
-    .bunny-form input {
-      background: var(--bg-light);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      border-radius: 4px;
-    }
-    .bunny-form input:focus {
-      border-color: var(--accent);
-      outline: none;
-    }
-    .bunny-alert {
-      padding: 10px 14px;
-      border-radius: 4px;
-      font-size: 12px;
-      margin-bottom: 16px;
-    }
-    .bunny-alert.error {
-      background: rgba(255, 0, 80, 0.15);
-      border: 1px solid #ff0050;
-      color: #ff80a0;
-    }
-    .bunny-stats-bar {
-      display: flex;
-      gap: 24px;
-      background: var(--bg-light);
-      padding: 12px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .stat-lbl {
-      font-size: 10px;
-      color: var(--text-dim);
-      letter-spacing: 1px;
-    }
-    .stat-val {
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--accent);
-    }
-    .bunny-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      background: var(--bg);
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-    .bunny-breadcrumbs {
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-    .bunny-breadcrumbs .crumb {
-      cursor: pointer;
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .bunny-breadcrumbs .crumb:hover {
-      color: var(--secondary);
-    }
-    .bunny-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .bunny-section-title {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: var(--text-dim);
-      margin: 16px 0 8px 0;
-    }
-    .bunny-folders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .folder-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      transition: all 0.2s ease;
-    }
-    .folder-card:hover {
-      border-color: var(--accent);
-      background: var(--bg-hover);
-      transform: translateY(-2px);
-    }
-    .bunny-table-wrapper {
-      overflow-x: auto;
-      max-height: 350px;
-    }
-    .bunny-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      text-align: left;
-    }
-    .bunny-table th, .bunny-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .bunny-table th {
-      color: var(--accent);
-      font-weight: 500;
-      letter-spacing: 1px;
-      background: var(--bg-light);
-    }
-    .bunny-table td {
-      color: var(--text);
-    }
-    .btn-act {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: 3px 8px;
-      border-radius: 3px;
-      cursor: pointer;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      transition: all 0.2s;
-    }
-    .btn-act:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .btn-act.danger:hover {
-      border-color: #ff0050;
-      color: #ff0050;
-    }
-  </style>
+    </style>
 </head>
 <body>
 
@@ -1049,8 +846,8 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certs">Certs</a></li>
       <li><a href="#resume">Resume</a></li>
+      <li><a href="#music">My Cloud</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#bunny-storage" onclick="openBunnyStorageModal(event)" style="color:var(--accent);font-weight:bold;">🔒 My Cloud</a></li>
     </ul>
   </nav>
 
@@ -1139,98 +936,6 @@
     </div>
   </div>
 
-  <!-- BUNNY CLOUD Storage Modal -->
-  <div id="bunny-storage-modal" class="modal" onclick="closeBunnyStorageModal(event)" role="dialog" aria-modal="true" aria-labelledby="bunny-modal-title" aria-hidden="true">
-    <div class="modal-content bunny-cloud-modal" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeBunnyStorageModal()">&times;</button>
-      
-      <!-- AUTH VIEW -->
-      <div id="bunny-auth-view" class="bunny-card">
-        <div class="bunny-header">
-          <div>
-            <span class="bunny-logo">🔒 MY CLOUD</span>
-            <span class="bunny-badge">Moto G3 Physical Server</span>
-          </div>
-        </div>
-        <p class="bunny-desc">Enter your password credentials to access your private personal cloud hosted on Motorola Moto G3 (/sdcard/CloudStorage).</p>
-        
-        <div id="bunny-login-alert" class="bunny-alert error" style="display:none;"></div>
-        
-        <form onsubmit="handleBunnyLogin(event)" class="bunny-form">
-          <div class="form-group">
-            <label for="bunny-user">USERNAME</label>
-            <input type="text" id="bunny-user" required placeholder="BUNNY" autocomplete="username" />
-          </div>
-          <div class="form-group">
-            <label for="bunny-pass">PASSWORD</label>
-            <input type="password" id="bunny-pass" required placeholder="••••••••" autocomplete="current-password" />
-          </div>
-          <button type="submit" id="bunny-login-btn" class="btn btn-primary" style="width:100%; margin-top:10px;">UNLOCK MY CLOUD</button>
-        </form>
-      </div>
-
-      <!-- STORAGE DASHBOARD VIEW -->
-      <div id="bunny-dashboard-view" class="bunny-card" style="display:none;">
-        <div class="bunny-header">
-          <div>
-            <span class="bunny-logo">🔒 MY CLOUD</span>
-            <span class="bunny-badge online" id="bunny-server-status">ONLINE (Moto G3)</span>
-          </div>
-          <button onclick="handleBunnyLogout()" class="btn btn-secondary" style="padding:4px 10px; font-size:11px;">🔒 Lock / Logout</button>
-        </div>
-
-        <div class="bunny-stats-bar">
-          <div class="stat-box">
-            <span class="stat-lbl">STORAGE USED</span>
-            <span class="stat-val" id="bunny-used-val">0 MB</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-lbl">FREE SPACE</span>
-            <span class="stat-val" id="bunny-free-val">0 GB</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-lbl">TOTAL FILES</span>
-            <span class="stat-val" id="bunny-files-count">0</span>
-          </div>
-        </div>
-
-        <!-- Breadcrumbs & Toolbar -->
-        <div class="bunny-toolbar">
-          <div class="bunny-breadcrumbs" id="bunny-breadcrumbs">
-            <span onclick="navigateToFolder('')" class="crumb">root</span>
-          </div>
-          <div class="bunny-actions">
-            <button onclick="promptCreateFolder()" class="btn btn-secondary" style="font-size:11px; padding:6px 12px;">+ Folder</button>
-            <label for="bunny-upload-input" class="btn btn-primary" style="font-size:11px; padding:6px 12px; cursor:pointer;">⬆ Upload</label>
-            <input type="file" id="bunny-upload-input" style="display:none;" onchange="handleFileUpload(event)" />
-            <button onclick="loadStorageData()" class="btn btn-secondary" style="font-size:11px; padding:6px 12px;">🔄</button>
-          </div>
-        </div>
-
-        <!-- Folder Grid -->
-        <div class="bunny-section-title">FOLDERS</div>
-        <div id="bunny-folders-grid" class="bunny-folders-grid"></div>
-
-        <!-- Files List -->
-        <div class="bunny-section-title">FILES</div>
-        <div class="bunny-table-wrapper">
-          <table class="bunny-table">
-            <thead>
-              <tr>
-                <th>FILENAME</th>
-                <th>SIZE</th>
-                <th>TYPE</th>
-                <th>SHA-256 HASH</th>
-                <th>ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody id="bunny-files-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Skills -->
   <section id="skills" class="section reveal">
     <div class="container">
@@ -1291,11 +996,33 @@
     </div>
   </section>
 
+  <!-- My Cloud -->
+  <section id="music" class="section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">06 // CLOUD SUBSYSTEM</span>
+        <h2 class="section-title">My.<span class="accent">Cloud</span></h2>
+        <p class="section-desc">Personal cloud hosting Music, Photos & Videos on an old Android phone via Flask & Cloudflare.</p>
+      </div>
+      <div style="max-width: 580px; margin: 0 auto; text-align: center; padding: 32px 24px; background: rgba(18, 18, 28, 0.7); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);">
+        <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 24px; line-height: 1.6;">
+          Private self-hosted personal cloud hosting Music, Photos &amp; Videos on an Android phone running Termux. Features chunked resumable uploads, dual WebP thumbnails, byte-range streaming, EXIF timeline, and RBAC.
+        </p>
+        <div id="cloud-connect-wrapper">
+          <button id="btn-launch-cloud" class="btn btn-primary" onclick="launchPersonalCloud()" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 28px; font-size: 13px; letter-spacing: 1.5px; cursor: pointer;">
+            <span aria-hidden="true">▶</span> LAUNCH MY CLOUD
+          </button>
+        </div>
+        <div id="cloud-status-box" style="display: none; margin-top: 20px; padding: 16px; border-radius: 6px; font-size: 13px; line-height: 1.5; text-align: left;"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section id="contact" class="section section-dark reveal">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">06 // CONTACT</span>
+        <span class="section-tag">07 // CONTACT</span>
         <h2 class="section-title">Ping.<span class="accent">Me</span></h2>
       </div>
       <div class="contact-grid">
@@ -1552,10 +1279,10 @@
         detail: {
           overview: 'Designed and built a quadcopter flight controller end to end — covering schematic design, PCB layout, and bare-metal firmware bring-up. Tested flight control logic and sensor integration on physical hardware.',
           problem: 'Commercial flight controllers are pre-built black boxes. Designing a custom flight controller requires solving hardware schematic design, PCB bring-up, real-time sensor processing, and motor output mixing.',
-          solution: 'Engineered a custom hardware board with an STM32 MCU and IMU sensor, wrote firmware routines for sensor reading and attitude calculation, and verified motor control signals directly on hardware.',
+          solution: 'Engineered a custom hardware board with an STM32 MCU and IMU sensor, wrote firmware routines for sensor reading and motor mixing, and verified motor control signals directly on hardware.',
           hardware: ['STM32 Microcontroller', 'IMU (Accelerometer + Gyroscope)', 'Custom PCB', 'ESCs & Motors', 'LiPo Battery'],
           software: ['Embedded C / C++', 'PCB Design Software', 'Bare-Metal Drivers', 'PWM Generation', 'Sensor Interfacing'],
-          challenges: 'Noise reduction on IMU readings and ensuring precise timing loops for motor output without hardware control overhead.',
+          challenges: 'Handling sensor data acquisition and ensuring precise timing loops for motor output without hardware control overhead.',
           results: 'Successfully brought up the physical PCB and validated firmware response and motor mixing on hardware.',
           learned: 'End-to-end hardware development lifecycle: from schematic capture and board layout to low-level firmware bring-up and physical verification.'
         }
@@ -1623,13 +1350,13 @@
         tags: ['ESP32', 'C++', 'Ultrasonic Sensor', 'Servo Motor', 'Processing'],
         detail: {
           overview: 'Constructed a 180° spatial radar scanner by sweeping an ultrasonic distance sensor on a servo motor powered by ESP32 in C++, with noise filtering for distance-vs-angle visualization.',
-          problem: 'Ultrasonic echo noise, mechanical servo vibration, and timing jitter degrade distance measurement accuracy.',
-          solution: 'Implemented precise pulse timing and software filtering for ultrasonic echo signals while coordinating angular servo stepping.',
+          problem: 'Sensor noise, mechanical servo vibration, and timing jitter degrade distance measurement accuracy.',
+          solution: 'Implemented precise pulse timing and distance readings while coordinating angular servo stepping.',
           hardware: ['ESP32', 'HC-SR04 Ultrasonic Sensor', 'SG90 Servo Motor', 'Jumper Wires'],
-          software: ['C++', 'Pulse Timing', 'Servo Library', 'Filter Algorithms'],
+          software: ['C++', 'Pulse Timing', 'Servo Library'],
           challenges: 'Overcoming sensor false-positives caused by acoustic reflection angles and electrical servo noise.',
           results: 'Reliable 180° spatial distance-vs-angle scan with smooth visual tracking.',
-          learned: 'Time-of-flight acoustic sensing, noise filtering techniques, and synchronous actuation and sensing loops.'
+          learned: 'Time-of-flight acoustic sensing, timing calibration, and synchronous actuation and sensing loops.'
         }
       },
       {
@@ -1641,13 +1368,13 @@
         tags: ['ESP32', 'Blynk', 'IoT', 'Relay Control', 'Wi-Fi'],
         detail: {
           overview: 'Built a home automation system around ESP32 enabling remote appliance control and status monitoring over Wi-Fi via the Blynk mobile application.',
-          problem: 'Controlling electrical appliances reliably over wireless networks with feedback status reporting and safety.',
+          problem: 'Controlling electrical appliances reliably over wireless networks with feedback status reporting.',
           solution: 'Implemented ESP32 firmware listening to Blynk cloud updates, toggling GPIO channels connected to relay driver stages, and verifying network reconnect behavior.',
           hardware: ['ESP32 Dev Board', '4-Channel Relay Module', 'Power Supply', 'Jumper Wires'],
           software: ['Embedded C / C++', 'Blynk IoT Library', 'Wi-Fi Stack'],
           challenges: 'Handling network dropouts gracefully without altering current relay states during reconnect.',
           results: 'Tested and verified reliable remote monitoring and appliance switching over Wi-Fi.',
-          learned: 'Relay driver circuit safety, network state synchronization, and reliable IoT firmware design.'
+          learned: 'Relay switching control, network state synchronization, and reliable IoT firmware design.'
         }
       },
       {
@@ -1661,7 +1388,7 @@
           overview: 'Repurposed an old Android phone into an always-on server environment using Termux, Python, and SQLite. Built an automated job-search pipeline that queries, scores, filters listings, and delivers notifications via a Telegram bot.',
           problem: 'Unused hardware often goes to waste, while hosting custom background automation tools on cloud VMs incurs continuous hosting costs.',
           solution: 'Leveraged Termux Linux environment on Android to run a Python daemon, SQLite database, scheduled cron pipelines, and Telegram Bot API integration.',
-          hardware: ['Android Smartphone (Moto G3 / Termux Environment)', 'Power Supply'],
+          hardware: ['Android Smartphone (Termux Environment)', 'Power Supply'],
           software: ['Python 3', 'Termux Linux', 'SQLite', 'Telegram Bot API', 'REST APIs'],
           challenges: 'Managing Android OS battery optimization and background process killing to ensure 24/7 uptime.',
           results: 'Low-footprint, 24/7 server running automated pipelines and Telegram bot delivery with zero cloud hosting cost.',
@@ -2136,360 +1863,6 @@
       });
     }
 
-    /* BUNNY CLOUD FRONTEND JAVASCRIPT LOGIC */
-    let currentBunnyFolder = '';
-    let bunnyToken = localStorage.getItem('bunny_token') || '';
-    const DEFAULT_BUNNY_API_URL = 'https://hosts-lcd-ethernet-prime.trycloudflare.com';
-
-    function getBunnyApiUrl(endpoint) {
-      let baseUrl = DEFAULT_BUNNY_API_URL;
-      baseUrl = baseUrl.trim().replace(/\/$/, '');
-      return baseUrl + endpoint;
-    }
-
-    function openBunnyStorageModal(e) {
-      if (e) e.preventDefault();
-      const modal = document.getElementById('bunny-storage-modal');
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      checkBunnyAuth();
-    }
-
-    function closeBunnyStorageModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      const modal = document.getElementById('bunny-storage-modal');
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    }
-
-    async function checkBunnyAuth() {
-      const authView = document.getElementById('bunny-auth-view');
-      const dashView = document.getElementById('bunny-dashboard-view');
-      
-      if (!bunnyToken) {
-        authView.style.display = 'block';
-        dashView.style.display = 'none';
-        return;
-      }
-
-      try {
-        const res = await fetch(getBunnyApiUrl('/api/auth/check'), {
-          headers: { 'Authorization': 'Bearer ' + bunnyToken }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json().catch(() => ({}));
-        if (data.authenticated) {
-          authView.style.display = 'none';
-          dashView.style.display = 'block';
-          loadStorageData();
-        } else {
-          localStorage.removeItem('bunny_token');
-          bunnyToken = '';
-          authView.style.display = 'block';
-          dashView.style.display = 'none';
-        }
-      } catch (err) {
-        authView.style.display = 'block';
-        dashView.style.display = 'none';
-      }
-    }
-
-    async function handleBunnyLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById('bunny-user').value.trim();
-      const pass = document.getElementById('bunny-pass').value.trim();
-      const alertEl = document.getElementById('bunny-login-alert');
-      const btn = document.getElementById('bunny-login-btn');
-      const currentUrl = localStorage.getItem('bunny_server_url') || 'Default (Relative)';
-
-      alertEl.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'AUTHENTICATING...';
-
-      const loginEndpoint = getBunnyApiUrl('/auth/login');
-
-      try {
-        const res = await fetch(loginEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: user, password: pass })
-        });
-
-        if (res.status === 401) {
-          alertEl.textContent = 'Invalid username or password.';
-          alertEl.style.display = 'block';
-          return;
-        }
-
-        if (!res.ok) {
-          throw new Error(`Server returned HTTP ${res.status}`);
-        }
-
-        const data = await res.json().catch(() => ({}));
-
-        if (data.success && data.token) {
-          bunnyToken = data.token;
-          localStorage.setItem('bunny_token', bunnyToken);
-          document.getElementById('bunny-pass').value = '';
-          checkBunnyAuth();
-        } else {
-          alertEl.textContent = data.error || 'Invalid username or password.';
-          alertEl.style.display = 'block';
-        }
-      } catch (err) {
-        const isHttpsPage = window.location.protocol === 'https:';
-        const isHttpServer = loginEndpoint.startsWith('http://');
-
-        if (isHttpsPage && isHttpServer) {
-          alertEl.innerHTML = `
-            🔒 <b>Connection Error</b><br>
-            <small style="font-size:11px; font-weight:normal; margin-top:6px; display:block; line-height:1.5;">
-              Unable to reach secure Moto G3 server endpoint (<code>${loginEndpoint}</code>). Ensure your server and HTTPS tunnel are online.
-            </small>
-          `;
-        } else {
-          alertEl.innerHTML = `⚠️ <b>Cannot connect to Moto G3 server</b><br><small style="font-size:11px; font-weight:normal; margin-top:4px; display:block;">Ensure your Moto G3 server and Cloudflare HTTPS tunnel are running.</small>`;
-        }
-        alertEl.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'UNLOCK MY CLOUD';
-      }
-    }
-
-    function handleBunnyLogout() {
-      if (bunnyToken) {
-        fetch(getBunnyApiUrl('/auth/logout'), {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + bunnyToken }
-        }).catch(() => {});
-      }
-      localStorage.removeItem('bunny_token');
-      bunnyToken = '';
-      checkBunnyAuth();
-    }
-
-    function formatBytes(bytes) {
-      if (!bytes || bytes === 0) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    }
-
-    async function loadStorageData() {
-      if (!bunnyToken) return;
-
-      // Load storage stats
-      try {
-        const statsRes = await fetch(getBunnyApiUrl('/api/storage'), {
-          headers: { 'Authorization': 'Bearer ' + bunnyToken }
-        });
-        const stats = await statsRes.json();
-        if (stats.used_bytes !== undefined) {
-          document.getElementById('bunny-used-val').textContent = formatBytes(stats.cloud_used_bytes || 0);
-          document.getElementById('bunny-free-val').textContent = formatBytes(stats.free_bytes || 0);
-          document.getElementById('bunny-files-count').textContent = stats.file_count || 0;
-        }
-      } catch (err) {}
-
-      // Load files & folders
-      try {
-        const url = getBunnyApiUrl('/api/files?folder=' + encodeURIComponent(currentBunnyFolder));
-        const res = await fetch(url, {
-          headers: { 'Authorization': 'Bearer ' + bunnyToken }
-        });
-        const data = await res.json();
-        renderStorageContent(data);
-      } catch (err) {}
-    }
-
-    function renderStorageContent(data) {
-      // Breadcrumbs
-      const bcEl = document.getElementById('bunny-breadcrumbs');
-      bcEl.innerHTML = '';
-      const rootSpan = document.createElement('span');
-      rootSpan.className = 'crumb';
-      rootSpan.textContent = 'root';
-      rootSpan.onclick = () => navigateToFolder('');
-      bcEl.appendChild(rootSpan);
-
-      if (currentBunnyFolder) {
-        const parts = currentBunnyFolder.split('/');
-        let acc = '';
-        parts.forEach(p => {
-          acc = acc ? acc + '/' + p : p;
-          const target = acc;
-          const sep = document.createTextNode(' / ');
-          bcEl.appendChild(sep);
-          const span = document.createElement('span');
-          span.className = 'crumb';
-          span.textContent = p;
-          span.onclick = () => navigateToFolder(target);
-          bcEl.appendChild(span);
-        });
-      }
-
-      // Folders Grid
-      const fGrid = document.getElementById('bunny-folders-grid');
-      fGrid.innerHTML = '';
-      if (data.folders && data.folders.length > 0) {
-        data.folders.forEach(f => {
-          const card = document.createElement('div');
-          card.className = 'folder-card';
-          card.innerHTML = `<span>📁</span><span>${f.name}</span>`;
-          card.onclick = () => navigateToFolder(f.relative_path);
-          fGrid.appendChild(card);
-        });
-      } else {
-        fGrid.innerHTML = '<div style="font-size:12px; color:var(--text-dim);">No subfolders</div>';
-      }
-
-      // Files Table
-      const tbody = document.getElementById('bunny-files-tbody');
-      tbody.innerHTML = '';
-      if (data.files && data.files.length > 0) {
-        data.files.forEach(file => {
-          const tr = document.createElement('tr');
-          const shortHash = file.checksum_sha256 ? file.checksum_sha256.substring(0, 8) + '...' : 'n/a';
-          tr.innerHTML = `
-            <td><strong>${file.filename}</strong></td>
-            <td>${formatBytes(file.size_bytes)}</td>
-            <td>${file.mime_type || 'octet-stream'}</td>
-            <td><code title="${file.checksum_sha256}">${shortHash}</code></td>
-            <td>
-              <button class="btn-act" onclick="downloadBunnyFile(${file.id})">Download</button>
-              <button class="btn-act" onclick="renameBunnyFile(${file.id}, '${file.filename}')">Rename</button>
-              <button class="btn-act danger" onclick="deleteBunnyFile(${file.id})">Delete</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-      } else {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-dim); padding:16px;">No files in this folder</td></tr>';
-      }
-    }
-
-    function navigateToFolder(folderPath) {
-      currentBunnyFolder = folderPath;
-      loadStorageData();
-    }
-
-    async function promptCreateFolder() {
-      const name = prompt('Enter new folder name:');
-      if (!name || !name.trim()) return;
-
-      try {
-        const res = await fetch(getBunnyApiUrl('/api/folders'), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + bunnyToken
-          },
-          body: JSON.stringify({ name: name.trim(), parent_path: currentBunnyFolder })
-        });
-        const data = await res.json();
-        if (data.success) {
-          loadStorageData();
-        } else {
-          alert('Folder creation failed: ' + (data.error || 'Error'));
-        }
-      } catch (err) {
-        alert('Network error while creating folder.');
-      }
-    }
-
-    async function handleFileUpload(e) {
-      const files = e.target.files;
-      if (!files || files.length === 0) return;
-
-      const file = files[0];
-      const formData = new FormData();
-      formData.append('folder', currentBunnyFolder);
-      formData.append('file', file);
-
-      try {
-        const res = await fetch(getBunnyApiUrl('/api/files/upload'), {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + bunnyToken },
-          body: formData
-        });
-        const data = await res.json();
-        if (data.success) {
-          loadStorageData();
-        } else {
-          alert('Upload failed: ' + (data.error || 'Error'));
-        }
-      } catch (err) {
-        alert('Upload error.');
-      } finally {
-        e.target.value = '';
-      }
-    }
-
-    function downloadBunnyFile(fileId) {
-      const url = getBunnyApiUrl(`/api/files/${fileId}/download`);
-      fetch(url, {
-        headers: { 'Authorization': 'Bearer ' + bunnyToken }
-      })
-      .then(res => {
-        if (!res.ok) throw new Error('Download failed');
-        return res.blob();
-      })
-      .then(blob => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = '';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      })
-      .catch(err => alert('Download failed or file not found.'));
-    }
-
-    async function renameBunnyFile(fileId, oldName) {
-      const newName = prompt('Enter new filename:', oldName);
-      if (!newName || newName.trim() === oldName) return;
-
-      try {
-        const res = await fetch(getBunnyApiUrl(`/api/files/${fileId}`), {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + bunnyToken
-          },
-          body: JSON.stringify({ name: newName.trim() })
-        });
-        const data = await res.json();
-        if (data.success) {
-          loadStorageData();
-        } else {
-          alert('Rename failed: ' + (data.error || 'Error'));
-        }
-      } catch (err) {
-        alert('Rename error.');
-      }
-    }
-
-    async function deleteBunnyFile(fileId) {
-      if (!confirm('Are you sure you want to delete this file?')) return;
-
-      try {
-        const res = await fetch(getBunnyApiUrl(`/api/files/${fileId}`), {
-          method: 'DELETE',
-          headers: { 'Authorization': 'Bearer ' + bunnyToken }
-        });
-        const data = await res.json();
-        if (data.success) {
-          loadStorageData();
-        } else {
-          alert('Delete failed: ' + (data.error || 'Error'));
-        }
-      } catch (err) {
-        alert('Delete error.');
-      }
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       runBoot();
       typeWriter();
@@ -2527,6 +1900,141 @@
         });
       }
     });
+  </script>
+
+  <!-- Personal Cloud Discovery & Resilience Controller -->
+  <script>
+    let cloudRetryTimer = null;
+
+    async function launchPersonalCloud(autoRetryCount = 0) {
+      if (cloudRetryTimer) {
+        clearTimeout(cloudRetryTimer);
+        cloudRetryTimer = null;
+      }
+      const btn = document.getElementById('btn-launch-cloud');
+      const statusBox = document.getElementById('cloud-status-box');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:6px;"></span> CONNECTING...';
+      }
+      if (statusBox) {
+        statusBox.style.display = 'block';
+        statusBox.style.background = 'rgba(0, 240, 255, 0.08)';
+        statusBox.style.border = '1px solid rgba(0, 240, 255, 0.25)';
+        statusBox.style.color = 'var(--text)';
+        statusBox.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span>Locating active cloud endpoint...</span></div>';
+      }
+
+      const minuteBucket = Math.floor(Date.now() / 60000);
+      const STATE_API = 'https://raw.githubusercontent.com/bandajairaj2k5/portfolio/cloud-state/cloud.json?t=' + minuteBucket;
+      let cloudData = null;
+      let lastUpdatedText = 'Unknown';
+
+      try {
+        const res = await fetch(STATE_API, {
+          method: 'GET',
+          cache: 'no-cache'
+        });
+
+        if (!res.ok) {
+          handleCloudError('Unable to retrieve cloud state (HTTP ' + res.status + ').', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
+          return;
+        }
+
+        const text = await res.text();
+        cloudData = JSON.parse(text);
+      } catch (err) {
+        handleCloudError('Phone offline or restarting', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
+        return;
+      }
+
+      const rawUrl = (cloudData && typeof cloudData.url === 'string') ? cloudData.url.trim() : '';
+      if (cloudData && cloudData.updated_at) {
+        try {
+          const dt = new Date(cloudData.updated_at);
+          lastUpdatedText = dt.toLocaleString();
+        } catch (_) {
+          lastUpdatedText = cloudData.updated_at;
+        }
+      }
+
+      // Validate URL format
+      if (!rawUrl || !/^https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com\/?$/.test(rawUrl)) {
+        handleCloudError('Phone offline or restarting', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
+        return;
+      }
+
+      const normalizedUrl = rawUrl.replace(/\/+$/, '');
+
+      if (statusBox) {
+        statusBox.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><span>Verifying phone server health...</span></div>';
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+      try {
+        const healthRes = await fetch(normalizedUrl + '/healthz', {
+          method: 'GET',
+          signal: controller.signal,
+          cache: 'no-cache'
+        });
+        clearTimeout(timeoutId);
+
+        if (healthRes.ok) {
+          if (statusBox) {
+            statusBox.style.background = 'rgba(0, 255, 136, 0.1)';
+            statusBox.style.border = '1px solid rgba(0, 255, 136, 0.4)';
+            statusBox.innerHTML = '<div style="color:var(--success);">Server online! Opening My Cloud...</div>';
+          }
+          sessionStorage.setItem('cloud_api_base', normalizedUrl);
+          window.location.assign('cloud/index.html');
+          return;
+        } else {
+          handleCloudError('Phone offline or restarting', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        handleCloudError('Phone offline or restarting', lastUpdatedText, autoRetryCount < 3, autoRetryCount);
+      }
+    }
+
+    function handleCloudError(reason, lastUpdated, shouldAutoRetry, retryAttempt = 0) {
+      const btn = document.getElementById('btn-launch-cloud');
+      const statusBox = document.getElementById('cloud-status-box');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span aria-hidden="true">▶</span> LAUNCH MY CLOUD';
+      }
+
+      if (!statusBox) return;
+
+      statusBox.style.background = 'rgba(255, 71, 87, 0.1)';
+      statusBox.style.border = '1px solid rgba(255, 71, 87, 0.35)';
+      statusBox.style.color = '#ff6b81';
+
+      let retryHtml = '';
+      if (shouldAutoRetry && retryAttempt < 3) {
+        const nextAttempt = retryAttempt + 1;
+        retryHtml = '<div style="margin-top: 10px; font-size: 12px; color: var(--text-dim);">' +
+          'Retrying automatically in 3s (attempt ' + nextAttempt + ' of 3)...' +
+          '</div>';
+        cloudRetryTimer = setTimeout(() => {
+          launchPersonalCloud(nextAttempt);
+        }, 3000);
+      } else {
+        retryHtml = '<div style="margin-top: 12px;">' +
+          '<button onclick="launchPersonalCloud(0)" class="btn btn-secondary" style="padding: 6px 16px; font-size: 12px; letter-spacing: 1px; cursor: pointer;">' +
+          '↻ RETRY NOW' +
+          '</button>' +
+          '</div>';
+      }
+
+      statusBox.innerHTML = '<div style="font-weight: 600; margin-bottom: 4px;">⚠️ ' + reason + '</div>' +
+        '<div style="font-size: 12px; color: var(--text-dim);">Last updated: <span style="color: var(--text);">' + lastUpdated + '</span></div>' +
+        retryHtml;
+    }
   </script>
 </body>
 </html>
