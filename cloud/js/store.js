@@ -11,10 +11,42 @@ const DB_VERSION = 1;
 const STORE_BOOTSTRAP = 'bootstrap_cache';
 const STORE_QUEUE = 'queue_cache';
 
-// IndexedDB Cache Helper
+/**
+ * Normalizes /api/tracks response:
+ * Unpaginated /api/tracks returns a raw JSON array `[...]` (music_app.py:list_tracks),
+ * whereas paginated /api/tracks?cursor=... returns `{ tracks: [...], next_cursor, has_more }`.
+ */
+export function parseTracksResponse(data) {
+  if (Array.isArray(data)) {
+    return data;
+  }
+  if (data && Array.isArray(data.tracks)) {
+    return data.tracks;
+  }
+  return [];
+}
+
+/**
+ * Normalizes /api/folders response whether raw array or `{ folders: [...] }`.
+ */
+export function parseFoldersResponse(data) {
+  if (Array.isArray(data)) {
+    return data;
+  }
+  if (data && Array.isArray(data.folders)) {
+    return data.folders;
+  }
+  return [];
+}
+
+// IndexedDB Cache Helper (safe when indexedDB is absent in Node tests)
 class CacheDB {
   static open() {
     return new Promise((resolve, reject) => {
+      if (typeof indexedDB === 'undefined') {
+        reject(new Error('IndexedDB unavailable'));
+        return;
+      }
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
@@ -68,12 +100,13 @@ class Store {
       dailyMix: null,
       recentTracks: [],
       allTracks: [],
+      trashedTracks: [],
       categories: [],
       libraryVersion: null,
-      isOwner: isOwner(),
+      isOwner: typeof sessionStorage !== 'undefined' ? isOwner() : false,
       authenticated: true,
 
-      activeTab: 'folders', // 'folders' | 'songs'
+      activeTab: 'folders', // 'folders' | 'songs' | 'trash'
       activeFolderId: null,
       searchQuery: '',
 
@@ -142,12 +175,12 @@ class Store {
       console.warn('Bootstrap fetch failed:', err);
     }
 
-    // 3. Fetch all tracks for library view
+    // 3. Fetch all tracks for library view (handles both raw array and {tracks: [...]})
     try {
       const res = await cloudFetch('/api/tracks');
       if (res.ok) {
         const data = await res.json();
-        const tracks = data.tracks || [];
+        const tracks = parseTracksResponse(data);
         this.registerTracks(tracks);
         this.setState({ allTracks: tracks });
       }
@@ -156,9 +189,24 @@ class Store {
     }
   }
 
+  async loadTrashedTracks() {
+    try {
+      const res = await cloudFetch('/api/tracks/trash');
+      if (res.ok) {
+        const data = await res.json();
+        const tracks = parseTracksResponse(data);
+        this.setState({ trashedTracks: tracks });
+        return tracks;
+      }
+    } catch (err) {
+      console.warn('Trashed tracks fetch failed:', err);
+    }
+    return [];
+  }
+
   applyBootstrapData(data) {
     const updates = {};
-    if (data.folders) updates.folders = data.folders;
+    if (data.folders) updates.folders = parseFoldersResponse(data.folders);
     if (data.daily_mix) {
       updates.dailyMix = data.daily_mix;
       if (data.daily_mix.tracks) this.registerTracks(data.daily_mix.tracks);
@@ -168,6 +216,9 @@ class Store {
       this.registerTracks(data.recent_tracks);
     }
     if (data.library_version) updates.libraryVersion = data.library_version;
+    if (data.auth && typeof data.auth.is_owner === 'boolean') {
+      updates.isOwner = data.auth.is_owner;
+    }
     this.setState(updates);
   }
 
@@ -180,21 +231,51 @@ class Store {
 
   addToQueue(trackId) {
     const id = Number(trackId);
+    const prevQueue = [...this.state.queue];
     const queue = [...this.state.queue, id];
     this.setState({ queue });
     this.persistQueue();
+    return () => {
+      this.setState({ queue: prevQueue });
+      this.persistQueue();
+    };
+  }
+
+  playNext(trackId) {
+    const id = Number(trackId);
+    const queue = [...this.state.queue];
+    const insertAt = this.state.queueIndex >= 0 ? this.state.queueIndex + 1 : 0;
+    queue.splice(insertAt, 0, id);
+    this.setState({ queue });
+    this.persistQueue();
+  }
+
+  clearQueue() {
+    this.setState({ queue: [], queueIndex: -1 });
+    this.persistQueue();
+  }
+
+  optimisticRemoveTrack(trackId, onCommit, onUndo) {
+    const id = Number(trackId);
+    const prevTracks = [...this.state.allTracks];
+    this.setState({
+      allTracks: prevTracks.filter((t) => Number(t.id) !== id),
+    });
+    const timer = setTimeout(() => {
+      if (onCommit) onCommit();
+    }, 3500);
+    return () => {
+      clearTimeout(timer);
+      this.setState({ allTracks: prevTracks });
+      if (onUndo) onUndo();
+    };
   }
 }
 
 export const store = new Store();
 
-// Export apiFetch globally so old code runs transparently
 export async function apiFetch(url, options = {}) {
   return await cloudFetch(url, options);
-}
-
-if (typeof window !== 'undefined') {
-  window.fetch = apiFetch;
 }
 
 export function lockOwnerSession() {

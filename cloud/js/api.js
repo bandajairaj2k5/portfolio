@@ -5,6 +5,23 @@
 
 const STATE_RAW_URL = 'https://raw.githubusercontent.com/bandajairaj2k5/portfolio/cloud-state/cloud.json';
 const TUNNEL_REGEX = /^https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com\/?$/;
+const LOCAL_DEV_REGEX = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/;
+const nativeFetch = (typeof globalThis !== 'undefined' && typeof globalThis.fetch === 'function')
+  ? globalThis.fetch.bind(globalThis)
+  : (...args) => fetch(...args);
+
+function isAllowedApiBase(url) {
+  if (!url) return false;
+  if (TUNNEL_REGEX.test(url)) return true;
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    LOCAL_DEV_REGEX.test(url)
+  ) {
+    return true;
+  }
+  return false;
+}
 
 let activeApiBase = null;
 let cachedTicket = null;
@@ -21,11 +38,11 @@ export async function getApiBase(forceRefresh = false) {
 
   // Check sessionStorage cache first
   const cached = sessionStorage.getItem('cloud_api_base');
-  if (!forceRefresh && cached && TUNNEL_REGEX.test(cached)) {
+  if (!forceRefresh && isAllowedApiBase(cached)) {
     try {
       const controller = new AbortController();
       const tid = setTimeout(() => controller.abort(), 3000);
-      const res = await fetch(`${cached.replace(/\/+$/, '')}/healthz`, {
+      const res = await nativeFetch(`${cached.replace(/\/+$/, '')}/healthz`, {
         signal: controller.signal,
         cache: 'no-cache'
       });
@@ -45,7 +62,7 @@ export async function getApiBase(forceRefresh = false) {
 
   let rawUrl = '';
   try {
-    const res = await fetch(discoveryUrl, { cache: 'no-cache' });
+    const res = await nativeFetch(discoveryUrl, { cache: 'no-cache' });
     if (!res.ok) {
       throw new Error(`Unable to fetch cloud state (HTTP ${res.status})`);
     }
@@ -65,7 +82,7 @@ export async function getApiBase(forceRefresh = false) {
   const controller = new AbortController();
   const tid = setTimeout(() => controller.abort(), 4000);
   try {
-    const health = await fetch(`${normalized}/healthz`, {
+    const health = await nativeFetch(`${normalized}/healthz`, {
       signal: controller.signal,
       cache: 'no-cache'
     });
@@ -106,7 +123,7 @@ export function isOwner() {
  */
 export async function tokenLogin(password) {
   const base = await getApiBase();
-  const res = await fetch(`${base}/api/auth/token-login`, {
+  const res = await nativeFetch(`${base}/api/auth/token-login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ password })
@@ -188,7 +205,7 @@ export async function cloudFetch(endpoint, options = {}) {
     headers
   };
 
-  const response = await fetch(url, opts);
+  const response = await nativeFetch(url, opts);
 
   if (response.status === 401) {
     // Show unlock modal if present, or redirect to password screen

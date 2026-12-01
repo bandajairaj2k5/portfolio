@@ -74,7 +74,7 @@
       max-width: 900px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 120px;
+      padding: 20px 16px 140px;
       box-sizing: border-box;
     }
     /* Fixed Bottom Player Bar */
@@ -90,7 +90,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 20px;
-      z-index: 900;
+      z-index: 90;
       backdrop-filter: blur(16px);
       box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6);
     }
@@ -99,7 +99,7 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
-      max-width: 40%;
+      max-width: 55%;
     }
     .player-title {
       font-weight: 700;
@@ -145,6 +145,34 @@
     .btn-ctrl:hover {
       color: var(--accent-pink);
     }
+    .cloud-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .cloud-modal-overlay.hidden {
+      display: none !important;
+    }
+    .cloud-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .cloud-modal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: #14141f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
   </style>
 </head>
 <body>
@@ -154,15 +182,48 @@
       <span style="color:var(--accent-cyan);">&lt;/&gt;</span> MY MUSIC
     </a>
     <div class="nav-actions">
-      <a href="index.html" class="btn-nav">← Hub</a>
+      <a id="btn-hub-back" href="index.html" class="btn-nav">← Hub</a>
       <a href="../#music" class="btn-nav">Portfolio</a>
-      <button onclick="handleLock()" class="btn-nav" style="color:#ff6b81;">Lock</button>
+      <button id="btn-top-lock" onclick="handleLock()" class="btn-nav" style="color:#ff6b81;">Lock</button>
     </div>
   </header>
 
   <main class="main-content">
     <div id="library-container"></div>
   </main>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="cloud-modal-overlay hidden">
+    <div id="confirm-backdrop" class="cloud-modal-backdrop"></div>
+    <div class="cloud-modal-card">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="confirm-title" class="text-base font-bold">Confirm Action</h3>
+        <button id="close-confirm-btn" class="icon-btn-sm">&times;</button>
+      </div>
+      <p id="confirm-message" class="text-sm text-muted mb-4">Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+        <button id="confirm-ok-btn" class="btn btn-primary btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input / Folder Name Modal -->
+  <div id="folder-name-modal" class="cloud-modal-overlay hidden">
+    <div id="folder-name-backdrop" class="cloud-modal-backdrop"></div>
+    <div class="cloud-modal-card">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="folder-name-modal-title" class="text-base font-bold">Folder Name</h3>
+        <button id="close-folder-name-btn" class="icon-btn-sm">&times;</button>
+      </div>
+      <form id="folder-name-form">
+        <input id="folder-title-input" type="text" class="form-input text-sm mb-4" placeholder="Enter name..." required />
+        <div class="flex justify-end gap-2">
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Bottom Player Bar -->
   <div id="mini-player" class="mini-player-bar">
