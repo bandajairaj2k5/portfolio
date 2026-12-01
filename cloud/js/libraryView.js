@@ -20,8 +20,8 @@ export function renderLibraryView(container) {
   container.innerHTML = `
     <div class="library-container">
       <!-- Library Subnav Tabs -->
-      <div class="library-subnav flex items-center justify-between gap-2 mb-4 border-b border-subtle pb-2">
-        <div class="flex gap-2">
+      <div class="library-subnav flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-subtle pb-2">
+        <div class="flex flex-wrap gap-2">
           <button id="subnav-folders-btn" class="btn btn-outline btn-sm active">Folders</button>
           <button id="subnav-songs-btn" class="btn btn-outline btn-sm">All Songs</button>
           ${owner ? '<button id="subnav-trash-btn" class="btn btn-outline btn-sm">Trash</button>' : ''}
@@ -30,7 +30,7 @@ export function renderLibraryView(container) {
       </div>
 
       <!-- 1. Folders Pane -->
-      <div id="folders-pane" class="library-pane">
+      <div id="folders-pane" class="library-pane active">
         <div class="flex justify-between items-center mb-3">
           <span id="folders-count-label" class="text-xs text-muted font-mono">Loading folders...</span>
           ${owner ? '<button id="create-folder-btn" class="btn btn-primary btn-xs">+ New Folder</button>' : ''}
@@ -155,10 +155,10 @@ export function renderLibraryView(container) {
   function showPane(view, pushHistory = true) {
     activeView = view;
     clearSelection();
-    foldersPane.classList.add('hidden');
-    folderDetailPane.classList.add('hidden');
-    songsPane.classList.add('hidden');
-    trashPane.classList.add('hidden');
+    [foldersPane, folderDetailPane, songsPane, trashPane].forEach((pane) => {
+      pane.classList.add('hidden');
+      pane.classList.remove('active');
+    });
 
     subnavFoldersBtn?.classList.remove('active');
     subnavSongsBtn?.classList.remove('active');
@@ -167,10 +167,12 @@ export function renderLibraryView(container) {
     if (view === 'folders') {
       currentFolder = null;
       foldersPane.classList.remove('hidden');
+      foldersPane.classList.add('active');
       subnavFoldersBtn?.classList.add('active');
       renderFolders();
     } else if (view === 'folder-detail') {
       folderDetailPane.classList.remove('hidden');
+      folderDetailPane.classList.add('active');
       subnavFoldersBtn?.classList.add('active');
       if (pushHistory && typeof window !== 'undefined' && window.history?.pushState) {
         window.history.pushState({ view: 'folder-detail', folderId: currentFolder?.id }, '');
@@ -178,11 +180,13 @@ export function renderLibraryView(container) {
     } else if (view === 'songs') {
       currentFolder = null;
       songsPane.classList.remove('hidden');
+      songsPane.classList.add('active');
       subnavSongsBtn?.classList.add('active');
       renderAllSongs();
     } else if (view === 'trash') {
       currentFolder = null;
       trashPane.classList.remove('hidden');
+      trashPane.classList.add('active');
       subnavTrashBtn?.classList.add('active');
       loadAndRenderTrash();
     }

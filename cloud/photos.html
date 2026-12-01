@@ -29,6 +29,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 12px 20px;
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(10, 10, 15, 0.95);
@@ -43,13 +45,15 @@
       font-weight: 800;
       color: var(--accent-cyan);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      min-height: 36px;
     }
     .nav-actions {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
     .btn-nav {
@@ -58,11 +62,34 @@
       color: #94a3b8;
       text-decoration: none;
       padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
       border-radius: 4px;
       border: 1px solid transparent;
       cursor: pointer;
       background: transparent;
       transition: all 0.2s;
+    }
+    .media-filter-btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 640px) {
+      .cloud-header {
+        padding: 10px 12px;
+      }
+      .cloud-header-left, .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-nav {
+        padding: 6px 10px;
+      }
     }
     .btn-nav:hover, .btn-nav.active {
       color: var(--accent-cyan);
@@ -134,11 +161,11 @@
 <body>
 
   <header class="cloud-header">
-    <div style="display:flex; align-items:center; gap:16px;">
+    <div class="cloud-header-left" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
       <a href="index.html" class="brand-title">
         <span style="color:var(--accent-pink);">&lt;/&gt;</span> MY CLOUD
       </a>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button id="tab-photos-btn" class="btn-nav active">Photos &amp; Videos</button>
         <button id="tab-albums-btn" class="btn-nav">Albums</button>
         <button id="tab-trash-btn" class="btn-nav">Trash</button>
