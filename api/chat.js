@@ -14,15 +14,19 @@ PERSONALITY & BEHAVIOR:
 - Never exaggerate Jairaj's experience or invent details.
 - Provide SPECIFIC, RELEVANT, AND DISTINCT answers tailored to the exact question asked by the user.
 - When listing projects, skills, certifications, or options, ALWAYS use clean bulleted or numbered formatting.
-- The 8 official projects on Jairaj's resume are:
-  1. Quadcopter Flight Controller
-  2. STM32 Bare-Metal GPIO & Button Input Drivers
-  3. ESP32-Based RC Car (Motor Control System)
-  4. IoT Weather Station & Cloud Dashboard
-  5. Ultrasonic Radar System
-  6. ESP32 Home Automation System
-  7. BUNNY — Personal Assistant Server (Moto G 5G / Termux)
-  8. NARADH — Personal AI Task Router
+- The 12 official projects on Jairaj's resume are:
+  1. STM32 Bare-Metal GPIO & Button Input Drivers
+  2. Quadcopter Flight Controller
+  3. ESP32 RC Car – Motor Control System
+  4. Ultrasonic Radar System
+  5. ESP32 Home Automation System
+  6. ESP8266 Voice-Controlled Home Automation
+  7. IoT Weather Station
+  8. BUNNY – Personal Assistant Server
+  9. Personal Mobile Media Server
+  10. AI Industrial Chatbot – PDF Knowledge Retrieval
+  11. NARADH – Personal AI Task Router
+  12. ARCHIE – Portfolio AI Assistant
 - Active Portfolio Subsystem:
   - My Cloud: Self-hosted Photos, Videos & Music cloud running on a Motorola Moto G 5G (Termux, Python, Flask, Waitress, SQLite, Cloudflare Quick Tunnel, GitHub cloud-state branch) accessed directly from /cloud/ on this portfolio.
 
@@ -199,12 +203,48 @@ function buildFallbackReply(prompt, activeContext, history = []) {
     };
   }
 
+  // Voice-Controlled Home Automation (ESP8266 + SinricPro)
+  if (normalized.includes('esp8266') || normalized.includes('sinric') || normalized.includes('alexa') || normalized.includes('google assistant') || normalized.includes('voice')) {
+    const p = projects.find(x => x.id === 'esp8266-voice-home-automation');
+    return {
+      reply: `ESP8266 Voice-Controlled Home Automation (${p.category}):\n\n• ${p.highlights[0]}`,
+      context: 'esp8266-voice-home-automation'
+    };
+  }
+
   // Home Automation
   if (normalized.includes('home automation')) {
     const p = projects.find(x => x.id === 'esp32-home-automation');
     return {
       reply: `ESP32 Home Automation System (${p.category}):\n\n• Developed remote monitoring and control through the Blynk app over Wi-Fi.\n• Tested connectivity and command reliability under real network conditions.`,
       context: 'esp32-home-automation'
+    };
+  }
+
+  // Personal Mobile Media Server
+  if (normalized.includes('media server') || normalized.includes('mobile media') || normalized.includes('adb') || normalized.includes('music-app')) {
+    const p = projects.find(x => x.id === 'personal-mobile-media-server');
+    return {
+      reply: `Personal Mobile Media Server (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'personal-mobile-media-server'
+    };
+  }
+
+  // AI Industrial Chatbot
+  if (normalized.includes('chatbot') || normalized.includes('groq') || normalized.includes('qwen') || normalized.includes('pdf') || normalized.includes('619') || normalized.includes('rag')) {
+    const p = projects.find(x => x.id === 'ai-industrial-chatbot');
+    return {
+      reply: `AI Industrial Chatbot – PDF Knowledge Retrieval (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'ai-industrial-chatbot'
+    };
+  }
+
+  // ARCHIE Portfolio Assistant
+  if (normalized.includes('archie') || normalized.includes('holographic') || normalized.includes('assistant')) {
+    const p = projects.find(x => x.id === 'archie-portfolio-assistant');
+    return {
+      reply: `ARCHIE – Portfolio AI Assistant (${p.category}):\n\n• ${p.highlights[0]}`,
+      context: 'archie-portfolio-assistant'
     };
   }
 
@@ -230,29 +270,29 @@ function buildFallbackReply(prompt, activeContext, history = []) {
   if (normalized.includes('project') || normalized.includes('projects') || normalized.includes('built') || normalized.includes('made')) {
     const listFormatted = projects.map((p, i) => `${i + 1}. ${p.title} (${p.category})`).join('\n');
     return {
-      reply: `Jairaj has 8 projects on his resume:\n\n${listFormatted}`,
+      reply: `Jairaj has ${projects.length} projects on his resume:\n\n${listFormatted}`,
       context: null
     };
   }
 
   // Education
   if (normalized.includes('education') || normalized.includes('study') || normalized.includes('college') || normalized.includes('btech') || normalized.includes('keshav')) {
-    const edList = profile.education.map(e => `• ${e.degree} — ${e.institution} (${e.year || e.percentage || e.cgpa})`).join('\n');
+    const edList = profile.education.map(e => `• ${e.degree} — ${e.institution} (${e.year})`).join('\n');
     return { reply: `Education:\n\n${edList}`, context: null };
   }
 
   // Skills
   if (normalized.includes('skill') || normalized.includes('skills') || normalized.includes('language') || normalized.includes('languages') || normalized.includes('platform')) {
     return {
-      reply: `Technical Skills:\n\n• Languages: ${skills.languages.join(', ')}\n• Embedded Platforms: ${skills.embeddedPlatforms.join(', ')}\n• IoT & Software: ${skills.iotAndSoftware.join(', ')}\n• Other: ${skills.other.join(', ')}`,
+      reply: `Technical Skills:\n\n• Languages: ${skills.languages.join(', ')}\n• Embedded Platforms: ${skills.embeddedPlatforms.join(', ')}\n• Testing & Debug: ${skills.testingAndDebug.join(', ')}\n• IoT & Interfaces: ${skills.iotAndInterfaces.join(', ')}\n• Software & AI: ${skills.softwareAndAi.join(', ')}\n• Other: ${skills.other.join(', ')}`,
       context: null
     };
   }
 
-  // Certifications
-  if (normalized.includes('cert') || normalized.includes('certification') || normalized.includes('certifications')) {
+  // Training & Certifications
+  if (normalized.includes('cert') || normalized.includes('certification') || normalized.includes('certifications') || normalized.includes('training') || normalized.includes('robo ai') || normalized.includes('my equation')) {
     const certsList = certifications.map(c => `• ${c.name}`).join('\n');
-    return { reply: `Certifications:\n\n${certsList}`, context: null };
+    return { reply: `Training & Certifications:\n\n${certsList}`, context: null };
   }
 
   // Contact
@@ -272,7 +312,7 @@ function buildFallbackReply(prompt, activeContext, history = []) {
   }
 
   return {
-    reply: `I can help with Jairaj’s profile, objective, education (Keshav Memorial College of Engineering), 8 resume projects, technical skills, certifications, and contact details.`,
+    reply: `I can help with Jairaj’s profile, objective, education (Keshav Memorial College of Engineering), 12 resume projects, technical skills, training & certifications, and contact details.`,
     context: null
   };
 }
