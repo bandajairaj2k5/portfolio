@@ -1,7 +1,9 @@
 /**
- * Deterministic SVG Cover Generator (Zero Network Requests)
+ * Deterministic SVG Cover Generator & Authenticated Thumbnail Loader
  * Generates standalone SVG Data URIs derived from track ID and title.
  */
+
+import { getMediaUrl } from './api.js';
 
 const PALETTES = [
   ['#4F46E5', '#7C3AED'],
@@ -14,14 +16,21 @@ const PALETTES = [
   ['#0284C7', '#6366F1'],
 ];
 
-export function getDeterministicCover(trackId, title = '') {
+export function getTrackPalette(trackId) {
   const idNum = Math.abs(parseInt(trackId, 10) || 0);
-  const [c1, c2] = PALETTES[idNum % PALETTES.length];
+  return PALETTES[idNum % PALETTES.length];
+}
+
+export function getTrackAccentColor(trackId) {
+  return getTrackPalette(trackId)[0];
+}
+
+export function getDeterministicCover(trackId, title = '') {
+  const [c1, c2] = getTrackPalette(trackId);
   const char = (title && typeof title === 'string' && title.trim().length > 0)
     ? title.trim().charAt(0).toUpperCase()
     : '♫';
 
-  // Safe XML escaping
   const safeChar = char === '&' ? '&amp;' : char === '<' ? '&lt;' : char === '>' ? '&gt;' : char;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
@@ -41,19 +50,31 @@ export function getDeterministicCover(trackId, title = '') {
 }
 
 /**
- * Attaches automatic deterministic fallback to an <img> element on error.
+ * Sets deterministic SVG fallback immediately and upgrades to authenticated
+ * /api/thumb/<id> when available.
  */
 export function setCoverImage(imgEl, track, size = 96) {
   if (!imgEl) return;
   const fallback = getDeterministicCover(track ? track.id : 0, track ? track.title : '');
-  if (!track || (!track.thumbnail_path && !track.thumbnail_url)) {
-    imgEl.src = fallback;
+  imgEl.src = fallback;
+
+  if (!track || !track.id || (!track.thumbnail_path && !track.thumbnail_url)) {
     return;
   }
-  const srcUrl = `/api/thumb/${track.id}?s=${size}`;
-  imgEl.src = srcUrl;
-  imgEl.onerror = () => {
-    imgEl.onerror = null;
-    imgEl.src = fallback;
-  };
+
+  const targetId = track.id;
+  imgEl.dataset.coverTrackId = String(targetId);
+
+  getMediaUrl(`/api/thumb/${targetId}?s=${size}`)
+    .then((signedUrl) => {
+      if (imgEl.dataset.coverTrackId !== String(targetId)) return;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallback;
+      };
+      imgEl.src = signedUrl;
+    })
+    .catch(() => {
+      imgEl.src = fallback;
+    });
 }

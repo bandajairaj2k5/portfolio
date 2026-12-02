@@ -3,9 +3,9 @@
  * Integrated with VirtualList inside Queue Drawer, Remove Item buttons, and Clear Queue.
  */
 
-import { store } from '../store.js';
-import { player } from '../audioPlayer.js';
-import { VirtualList } from '../virtualList.js';
+import { store } from './store.js';
+import { player } from './audioPlayer.js';
+import { VirtualList } from './virtualList.js';
 import { setCoverImage } from './defaultCover.js';
 
 let queueVirtualList = null;

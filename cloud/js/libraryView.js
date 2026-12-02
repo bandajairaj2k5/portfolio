@@ -769,7 +769,20 @@ export function renderLibraryView(container) {
     });
   }
 
-  function openAddSongModal(defaultFolderId = null) {
+  // Subscribe to reactive store updates (fixes empty folders/songs on async bootstrap!)
+  store.subscribe((state) => {
+    updateCounts(state);
+    if (activeView === 'folders') {
+      renderFolders();
+    } else if (activeView === 'songs') {
+      renderAllSongs();
+    }
+  });
+
+  renderFolders();
+}
+
+export function openAddSongModal(defaultFolderId = null, onSuccess = null) {
     const folders = (store.state.folders || []).filter((f) => !f.is_daily_mix && !f.is_daily);
     const folderOptions = [`<option value="">(None — All Songs only)</option>`]
       .concat(
@@ -787,12 +800,14 @@ export function renderLibraryView(container) {
       <div class="cloud-modal-card">
         <div class="flex justify-between items-center mb-3">
           <h3 class="text-base font-bold">Add Song</h3>
-          <button class="icon-btn-sm add-song-close-btn">&times;</button>
+          <button class="icon-btn-sm add-song-close-btn" aria-label="Close Add Song">&times;</button>
         </div>
         <div class="flex gap-2 mb-4 border-b border-subtle pb-2">
-          <button id="add-tab-upload-btn" class="btn btn-primary btn-xs">Upload Audio File</button>
-          <button id="add-tab-yt-btn" class="btn btn-outline btn-xs">Paste YouTube Link</button>
+          <button id="add-tab-upload-btn" type="button" class="btn btn-primary btn-xs">Upload Audio File</button>
+          <button id="add-tab-yt-btn" type="button" class="btn btn-outline btn-xs">Paste YouTube Link</button>
         </div>
+
+        <div id="add-song-dup-warning" class="hidden mb-3" style="padding:8px 10px;border-radius:6px;background:rgba(255,159,10,0.12);border:1px solid rgba(255,159,10,0.45);color:#ffd180;font-size:12px;"></div>
 
         <!-- Path 1: Upload File -->
         <form id="add-upload-form">
@@ -834,6 +849,31 @@ export function renderLibraryView(container) {
     const tabYt = modal.querySelector('#add-tab-yt-btn');
     const formUpload = modal.querySelector('#add-upload-form');
     const formYt = modal.querySelector('#add-yt-form');
+    const dupWarnEl = modal.querySelector('#add-song-dup-warning');
+
+    function checkDuplicate() {
+      const file = modal.querySelector('#add-song-file-input')?.files?.[0];
+      const titleVal = (modal.querySelector('#add-song-title-input')?.value || '').trim().toLowerCase();
+      const baseFile = file ? file.name.replace(/\.[^/.]+$/, '').trim().toLowerCase() : '';
+      const needle = titleVal || baseFile;
+      if (!needle) {
+        dupWarnEl.classList.add('hidden');
+        return;
+      }
+      const match = (store.state.allTracks || []).find((t) => {
+        const tTitle = String(t.title || '').trim().toLowerCase();
+        return tTitle === needle || (baseFile && tTitle.includes(baseFile));
+      });
+      if (match) {
+        dupWarnEl.textContent = `Possible duplicate: "${match.title}" is already in your library. You can still upload if intended.`;
+        dupWarnEl.classList.remove('hidden');
+      } else {
+        dupWarnEl.classList.add('hidden');
+      }
+    }
+
+    modal.querySelector('#add-song-file-input')?.addEventListener('change', checkDuplicate);
+    modal.querySelector('#add-song-title-input')?.addEventListener('input', checkDuplicate);
 
     tabUpload.onclick = () => {
       tabUpload.className = 'btn btn-primary btn-xs';
@@ -877,13 +917,7 @@ export function renderLibraryView(container) {
           showToast(`Uploaded "${file.name}"`);
           closeModal();
           await store.loadBootstrap();
-          if (activeView === 'folder-detail' && currentFolder) {
-            await openFolder(currentFolder, false);
-          } else if (activeView === 'songs') {
-            renderAllSongs();
-          } else {
-            renderFolders();
-          }
+          if (typeof onSuccess === 'function') onSuccess();
         } else {
           const err = await res.json().catch(() => ({}));
           showToast(err.error || 'Upload failed', { type: 'error' });
@@ -917,6 +951,7 @@ export function renderLibraryView(container) {
         if (res.ok) {
           showToast('YouTube download queued cleanly');
           closeModal();
+          if (typeof onSuccess === 'function') onSuccess();
         } else {
           const err = await res.json().catch(() => ({}));
           showToast(err.error || 'Failed to queue YouTube link', { type: 'error' });
@@ -932,19 +967,6 @@ export function renderLibraryView(container) {
 
     document.body.appendChild(modal);
   }
-
-  // Subscribe to reactive store updates (fixes empty folders/songs on async bootstrap!)
-  store.subscribe((state) => {
-    updateCounts(state);
-    if (activeView === 'folders') {
-      renderFolders();
-    } else if (activeView === 'songs') {
-      renderAllSongs();
-    }
-  });
-
-  renderFolders();
-}
 
 function escapeHtml(str) {
   return String(str || '')

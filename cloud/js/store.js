@@ -5,6 +5,7 @@
 
 import { showToast } from './toast.js';
 import { cloudFetch, lockCloud, tokenLogin, isOwner } from './api.js';
+import { musicPrefs } from './musicPrefs.js';
 
 const DB_NAME = 'MyMusicCloudIDB';
 const DB_VERSION = 1;
@@ -95,6 +96,9 @@ class Store {
   constructor() {
     this.trackMap = new Map();
 
+    const savedSettings = musicPrefs.getSettings();
+    const savedSnap = musicPrefs.getPlaybackSnapshot();
+
     this.state = {
       folders: [],
       dailyMix: null,
@@ -106,28 +110,46 @@ class Store {
       isOwner: typeof sessionStorage !== 'undefined' ? isOwner() : false,
       authenticated: true,
 
-      activeTab: 'folders', // 'folders' | 'songs' | 'trash'
+      activeTab: 'browse', // 'browse' | 'search' | 'folders' | 'songs' | 'liked' | 'recent' | 'added' | 'playlist' | 'settings' | 'trash'
       activeFolderId: null,
+      activePlaylistId: null,
       searchQuery: '',
 
       isSelecting: false,
       selectedTrackIds: new Set(),
 
-      queue: [],
-      queueIndex: -1,
-      currentTrack: null,
+      queue: Array.isArray(savedSnap?.queue) ? savedSnap.queue : [],
+      queueIndex: typeof savedSnap?.queueIndex === 'number' ? savedSnap.queueIndex : -1,
+      manualQueueIds: musicPrefs.getManualQueueIds(),
+      currentTrack: savedSnap?.currentTrack || null,
       isPlaying: false,
-      currentTime: 0,
-      duration: 0,
-      volume: 1.0,
-      isMuted: false,
-      repeatMode: 'off',
-      shuffle: false,
+      currentTime: typeof savedSnap?.currentTime === 'number' ? savedSnap.currentTime : 0,
+      duration: savedSnap?.currentTrack?.duration || 0,
+      volume: savedSettings.volume,
+      prevVolume: savedSettings.prevVolume,
+      isMuted: savedSettings.isMuted,
+      repeatMode: savedSettings.repeatMode,
+      shuffle: savedSettings.shuffle,
+      playbackRate: savedSettings.playbackRate,
+      autoplay: savedSettings.autoplay,
+      settings: savedSettings,
+
+      likedIds: new Set(musicPrefs.getLikedIds()),
+      customPlaylists: musicPrefs.getCustomPlaylists(),
+      recentlyPlayed: musicPrefs.getRecentlyPlayed(),
+      recentSearches: musicPrefs.getRecentSearches(),
+
+      sleepTimerEndsAt: null,
+      sleepTimerMode: null, // null | 'minutes' | 'end_of_track'
 
       isNowPlayingOpen: false,
       isQueueDrawerOpen: false,
       accentColor: '#00f0ff',
     };
+
+    if (this.state.currentTrack) {
+      this.registerTracks(this.state.currentTrack);
+    }
 
     this.listeners = new Set();
   }
@@ -227,16 +249,25 @@ class Store {
       queue: this.state.queue,
       queueIndex: this.state.queueIndex,
     });
+    musicPrefs.saveManualQueueIds(this.state.manualQueueIds || []);
+    musicPrefs.savePlaybackSnapshot({
+      queue: this.state.queue,
+      queueIndex: this.state.queueIndex,
+      currentTrack: this.state.currentTrack,
+      currentTime: this.state.currentTime,
+    });
   }
 
   addToQueue(trackId) {
     const id = Number(trackId);
     const prevQueue = [...this.state.queue];
+    const prevManual = [...(this.state.manualQueueIds || [])];
     const queue = [...this.state.queue, id];
-    this.setState({ queue });
+    const manualQueueIds = Array.from(new Set([...prevManual, id]));
+    this.setState({ queue, manualQueueIds });
     this.persistQueue();
     return () => {
-      this.setState({ queue: prevQueue });
+      this.setState({ queue: prevQueue, manualQueueIds: prevManual });
       this.persistQueue();
     };
   }
@@ -246,13 +277,202 @@ class Store {
     const queue = [...this.state.queue];
     const insertAt = this.state.queueIndex >= 0 ? this.state.queueIndex + 1 : 0;
     queue.splice(insertAt, 0, id);
-    this.setState({ queue });
+    const manualQueueIds = Array.from(new Set([...(this.state.manualQueueIds || []), id]));
+    this.setState({ queue, manualQueueIds });
+    this.persistQueue();
+  }
+
+  removeFromQueue(index) {
+    const idx = Number(index);
+    const queue = [...this.state.queue];
+    if (idx < 0 || idx >= queue.length) return;
+    const [removedId] = queue.splice(idx, 1);
+    let queueIndex = this.state.queueIndex;
+    if (idx < queueIndex) queueIndex -= 1;
+    else if (idx === queueIndex && queueIndex >= queue.length) queueIndex = queue.length - 1;
+    const manualQueueIds = (this.state.manualQueueIds || []).filter((id) => Number(id) !== Number(removedId));
+    this.setState({ queue, queueIndex, manualQueueIds });
+    this.persistQueue();
+  }
+
+  reorderQueue(fromIdx, toIdx) {
+    const from = Number(fromIdx);
+    const to = Number(toIdx);
+    const queue = [...this.state.queue];
+    if (from < 0 || from >= queue.length || to < 0 || to >= queue.length || from === to) return;
+    const [moved] = queue.splice(from, 1);
+    queue.splice(to, 0, moved);
+    let queueIndex = this.state.queueIndex;
+    if (queueIndex === from) queueIndex = to;
+    else if (from < queueIndex && to >= queueIndex) queueIndex -= 1;
+    else if (from > queueIndex && to <= queueIndex) queueIndex += 1;
+    this.setState({ queue, queueIndex });
+    this.persistQueue();
+  }
+
+  clearManualQueue() {
+    const { queue, queueIndex, manualQueueIds } = this.state;
+    const manualSet = new Set((manualQueueIds || []).map(Number));
+    const currentId = queueIndex >= 0 ? Number(queue[queueIndex]) : null;
+    const nextQueue = [];
+    let nextIndex = -1;
+    queue.forEach((tid, idx) => {
+      const n = Number(tid);
+      if (idx === queueIndex || !manualSet.has(n)) {
+        if (idx === queueIndex) nextIndex = nextQueue.length;
+        nextQueue.push(tid);
+      }
+    });
+    if (currentId != null && nextIndex === -1 && nextQueue.length > 0) nextIndex = 0;
+    this.setState({ queue: nextQueue, queueIndex: nextIndex, manualQueueIds: [] });
     this.persistQueue();
   }
 
   clearQueue() {
-    this.setState({ queue: [], queueIndex: -1 });
+    this.setState({ queue: [], queueIndex: -1, manualQueueIds: [] });
     this.persistQueue();
+  }
+
+  isLiked(trackId) {
+    return this.state.likedIds.has(Number(trackId));
+  }
+
+  toggleLike(trackId) {
+    const id = Number(trackId);
+    const next = new Set(this.state.likedIds);
+    let liked = false;
+    if (next.has(id)) {
+      next.delete(id);
+    } else {
+      next.add(id);
+      liked = true;
+    }
+    musicPrefs.saveLikedIds(Array.from(next));
+    this.setState({ likedIds: next });
+    return liked;
+  }
+
+  createCustomPlaylist({ name, description = '', artwork = '' }) {
+    const cleanName = String(name || '').trim();
+    if (!cleanName) return null;
+    const playlist = {
+      id: 'pl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      name: cleanName,
+      description: String(description || '').trim(),
+      artwork: artwork || '',
+      trackIds: [],
+      createdAt: Date.now(),
+    };
+    const next = [...this.state.customPlaylists, playlist];
+    musicPrefs.saveCustomPlaylists(next);
+    this.setState({ customPlaylists: next });
+    return playlist;
+  }
+
+  updateCustomPlaylist(playlistId, updates) {
+    const next = this.state.customPlaylists.map((pl) =>
+      pl.id === playlistId ? { ...pl, ...updates } : pl
+    );
+    musicPrefs.saveCustomPlaylists(next);
+    this.setState({ customPlaylists: next });
+  }
+
+  deleteCustomPlaylist(playlistId) {
+    const next = this.state.customPlaylists.filter((pl) => pl.id !== playlistId);
+    musicPrefs.saveCustomPlaylists(next);
+    this.setState({
+      customPlaylists: next,
+      activePlaylistId: this.state.activePlaylistId === playlistId ? null : this.state.activePlaylistId,
+    });
+  }
+
+  addTrackToCustomPlaylist(playlistId, trackId) {
+    const id = Number(trackId);
+    let added = false;
+    let duplicate = false;
+    const next = this.state.customPlaylists.map((pl) => {
+      if (pl.id !== playlistId) return pl;
+      if (pl.trackIds.includes(id)) {
+        duplicate = true;
+        return pl;
+      }
+      added = true;
+      return { ...pl, trackIds: [...pl.trackIds, id] };
+    });
+    if (added) {
+      musicPrefs.saveCustomPlaylists(next);
+      this.setState({ customPlaylists: next });
+    }
+    return { added, duplicate };
+  }
+
+  removeTrackFromCustomPlaylist(playlistId, trackId) {
+    const id = Number(trackId);
+    const next = this.state.customPlaylists.map((pl) =>
+      pl.id === playlistId
+        ? { ...pl, trackIds: pl.trackIds.filter((tid) => Number(tid) !== id) }
+        : pl
+    );
+    musicPrefs.saveCustomPlaylists(next);
+    this.setState({ customPlaylists: next });
+  }
+
+  recordPlay(track) {
+    if (!track || track.id == null) return;
+    const id = Number(track.id);
+    this.registerTracks(track);
+    const filtered = (this.state.recentlyPlayed || []).filter((item) => Number(item.id) !== id);
+    const next = [{ id, playedAt: Date.now() }, ...filtered].slice(0, 50);
+    musicPrefs.saveRecentlyPlayed(next);
+    this.setState({ recentlyPlayed: next });
+  }
+
+  addSearchHistory(query) {
+    const q = String(query || '').trim();
+    if (!q) return;
+    const next = [q, ...(this.state.recentSearches || []).filter((s) => s.toLowerCase() !== q.toLowerCase())].slice(0, 12);
+    musicPrefs.saveRecentSearches(next);
+    this.setState({ recentSearches: next });
+  }
+
+  clearSearchHistory() {
+    musicPrefs.saveRecentSearches([]);
+    this.setState({ recentSearches: [] });
+  }
+
+  clearListeningHistory() {
+    musicPrefs.clearListeningHistory();
+    this.setState({ recentlyPlayed: [] });
+  }
+
+  updateSettings(partial) {
+    const next = musicPrefs.saveSettings(partial);
+    const stateUpdates = { settings: next };
+    if ('volume' in partial) stateUpdates.volume = next.volume;
+    if ('prevVolume' in partial) stateUpdates.prevVolume = next.prevVolume;
+    if ('isMuted' in partial) stateUpdates.isMuted = next.isMuted;
+    if ('shuffle' in partial) stateUpdates.shuffle = next.shuffle;
+    if ('repeatMode' in partial) stateUpdates.repeatMode = next.repeatMode;
+    if ('playbackRate' in partial) stateUpdates.playbackRate = next.playbackRate;
+    if ('autoplay' in partial) stateUpdates.autoplay = next.autoplay;
+    this.setState(stateUpdates);
+    return next;
+  }
+
+  resetPreferences() {
+    musicPrefs.clearAllPreferences();
+    const s = musicPrefs.getSettings();
+    this.setState({
+      settings: s,
+      volume: s.volume,
+      prevVolume: s.prevVolume,
+      isMuted: s.isMuted,
+      shuffle: s.shuffle,
+      repeatMode: s.repeatMode,
+      playbackRate: s.playbackRate,
+      autoplay: s.autoplay,
+      recentSearches: [],
+    });
   }
 
   optimisticRemoveTrack(trackId, onCommit, onUndo) {

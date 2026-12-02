@@ -4,8 +4,8 @@
  * Includes Play Next, Add to Queue, Clear Queue, Change Thumbnail, Revert Thumbnail, and Folder actions.
  */
 
-import { store } from '../store.js';
-import { player } from '../audioPlayer.js';
+import { store } from './store.js';
+import { player } from './audioPlayer.js';
 import { confirmDialog } from './modal.js';
 import { showToast } from './toast.js';
 import { setCoverImage } from './defaultCover.js';
