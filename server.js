@@ -140,35 +140,6 @@ async function main() {
       return;
     }
 
-    if (pathname.startsWith('/auth/') || pathname.startsWith('/api/storage') || pathname.startsWith('/api/files') || pathname.startsWith('/api/folders') || pathname.startsWith('/api/auth/check')) {
-      const bunnyTarget = process.env.BUNNY_SERVER_URL || 'http://127.0.0.1:8082';
-      try {
-        const targetUrl = new URL(req.url, bunnyTarget);
-        const isHttps = targetUrl.protocol === 'https:';
-        const httpMod = isHttps ? await import('node:https') : await import('node:http');
-        const proxyReq = httpMod.request(targetUrl, {
-          method: req.method,
-          headers: {
-            ...req.headers,
-            host: targetUrl.host
-          },
-        }, (proxyRes) => {
-          res.writeHead(proxyRes.statusCode, proxyRes.headers);
-          proxyRes.pipe(res, { end: true });
-        });
-        proxyReq.on('error', () => {
-          res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify({ error: 'BUNNY CLOUD backend is offline or unreachable' }));
-        });
-        req.pipe(proxyReq, { end: true });
-        return;
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: 'Proxy error' }));
-        return;
-      }
-    }
-
     const targetFile = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const safePath = path.resolve(__dirname, targetFile);
     const rel = path.relative(__dirname, safePath);
