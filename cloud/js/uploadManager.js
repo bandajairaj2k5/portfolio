@@ -81,8 +81,10 @@ class UploadManager {
         ext.endsWith('.png') ||
         ext.endsWith('.webp') ||
         ext.endsWith('.heic') ||
+        ext.endsWith('.heif') ||
         ext.endsWith('.gif') ||
         ext.endsWith('.mp4') ||
+        ext.endsWith('.m4v') ||
         ext.endsWith('.mov') ||
         ext.endsWith('.webm')
       );
@@ -290,11 +292,12 @@ class UploadManager {
       throw new Error(err.error || 'Failed to complete media processing');
     }
 
+    const completeData = await completeRes.json().catch(() => ({}));
     task.status = 'completed';
     task.progress = 100;
     task.speedStr = 'Complete';
     showToast(`Uploaded ${task.filename}`);
-    window.dispatchEvent(new CustomEvent('media-uploaded'));
+    window.dispatchEvent(new CustomEvent('media-uploaded', { detail: { item: completeData.item || null } }));
   }
 
   formatBytes(bytes) {

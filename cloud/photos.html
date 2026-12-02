@@ -29,6 +29,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 12px 20px;
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(10, 10, 15, 0.95);
@@ -43,13 +45,15 @@
       font-weight: 800;
       color: var(--accent-cyan);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      min-height: 36px;
     }
     .nav-actions {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
     .btn-nav {
@@ -58,11 +62,34 @@
       color: #94a3b8;
       text-decoration: none;
       padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
       border-radius: 4px;
       border: 1px solid transparent;
       cursor: pointer;
       background: transparent;
       transition: all 0.2s;
+    }
+    .media-filter-btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 640px) {
+      .cloud-header {
+        padding: 10px 12px;
+      }
+      .cloud-header-left, .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-nav {
+        padding: 6px 10px;
+      }
     }
     .btn-nav:hover, .btn-nav.active {
       color: var(--accent-cyan);
@@ -77,7 +104,6 @@
       padding: 20px 16px 80px;
       box-sizing: border-box;
     }
-    /* Floating Action Button for Upload */
     .upload-fab {
       position: fixed;
       bottom: 24px;
@@ -102,35 +128,98 @@
       transform: scale(1.08);
       background: #38f4ff;
     }
+    .cloud-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .cloud-modal-overlay.hidden {
+      display: none !important;
+    }
+    .cloud-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .cloud-modal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: #14141f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
   </style>
 </head>
 <body>
 
   <header class="cloud-header">
-    <div style="display:flex; align-items:center; gap:16px;">
+    <div class="cloud-header-left" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
       <a href="index.html" class="brand-title">
         <span style="color:var(--accent-pink);">&lt;/&gt;</span> MY CLOUD
       </a>
-      <div style="display:flex; gap:6px;">
-        <button id="tab-photos-btn" class="btn-nav active">Photos</button>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button id="tab-photos-btn" class="btn-nav active">Photos &amp; Videos</button>
+        <button id="tab-albums-btn" class="btn-nav">Albums</button>
         <button id="tab-trash-btn" class="btn-nav">Trash</button>
       </div>
     </div>
     <div class="nav-actions">
-      <a href="index.html" class="btn-nav">← Hub</a>
+      <a id="btn-hub-back" href="index.html" class="btn-nav">← Hub</a>
       <a href="../#music" class="btn-nav">Portfolio</a>
-      <button onclick="handleLock()" class="btn-nav" style="color:#ff6b81;">Lock</button>
+      <button id="btn-top-lock" onclick="handleLock()" class="btn-nav" style="color:#ff6b81;">Lock</button>
     </div>
   </header>
 
   <main class="main-content">
     <div id="photos-container"></div>
+    <div id="albums-container" class="hidden"></div>
     <div id="trash-container" class="hidden"></div>
   </main>
 
-  <!-- Upload FAB & Hidden File Input -->
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="cloud-modal-overlay hidden">
+    <div id="confirm-backdrop" class="cloud-modal-backdrop"></div>
+    <div class="cloud-modal-card">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="confirm-title" class="text-base font-bold">Confirm Action</h3>
+        <button id="close-confirm-btn" class="icon-btn-sm">&times;</button>
+      </div>
+      <p id="confirm-message" class="text-sm text-muted mb-4">Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+        <button id="confirm-ok-btn" class="btn btn-primary btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input / Album Name Modal -->
+  <div id="folder-name-modal" class="cloud-modal-overlay hidden">
+    <div id="folder-name-backdrop" class="cloud-modal-backdrop"></div>
+    <div class="cloud-modal-card">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="folder-name-modal-title" class="text-base font-bold">Name</h3>
+        <button id="close-folder-name-btn" class="icon-btn-sm">&times;</button>
+      </div>
+      <form id="folder-name-form">
+        <input id="folder-title-input" type="text" class="form-input text-sm mb-4" placeholder="Enter name..." required />
+        <div class="flex justify-end gap-2">
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload FAB & Hidden File Input (all media_api.py formats) -->
   <button id="cloud-upload-fab" class="upload-fab" aria-label="Upload Media">+</button>
-  <input type="file" id="cloud-file-input" multiple accept="image/*,video/*" style="display:none;" />
+  <input type="file" id="cloud-file-input" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.mp4,.m4v,.mov,.webm,image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" style="display:none;" />
 
   <!-- Upload Drawer -->
   <div id="cloud-upload-drawer" class="upload-drawer hidden">
@@ -155,6 +244,7 @@
   <script type="module">
     import { getAuthToken, lockCloud } from './js/api.js';
     import { renderPhotosView } from './js/photosView.js';
+    import { renderAlbumsView } from './js/albumsView.js';
     import { renderTrashView } from './js/trashView.js';
     import { uploadManager } from './js/uploadManager.js';
 
@@ -167,26 +257,34 @@
     }
 
     const photosContainer = document.getElementById('photos-container');
+    const albumsContainer = document.getElementById('albums-container');
     const trashContainer = document.getElementById('trash-container');
     const tabPhotosBtn = document.getElementById('tab-photos-btn');
+    const tabAlbumsBtn = document.getElementById('tab-albums-btn');
     const tabTrashBtn = document.getElementById('tab-trash-btn');
 
-    tabPhotosBtn.addEventListener('click', () => {
-      tabPhotosBtn.classList.add('active');
-      tabTrashBtn.classList.remove('active');
-      photosContainer.classList.remove('hidden');
-      trashContainer.classList.add('hidden');
-    });
+    function switchTab(tab) {
+      [tabPhotosBtn, tabAlbumsBtn, tabTrashBtn].forEach((b) => b.classList.remove('active'));
+      [photosContainer, albumsContainer, trashContainer].forEach((c) => c.classList.add('hidden'));
 
-    tabTrashBtn.addEventListener('click', () => {
-      tabTrashBtn.classList.add('active');
-      tabPhotosBtn.classList.remove('active');
-      trashContainer.classList.remove('hidden');
-      photosContainer.classList.add('hidden');
-      renderTrashView(trashContainer);
-    });
+      if (tab === 'photos') {
+        tabPhotosBtn.classList.add('active');
+        photosContainer.classList.remove('hidden');
+      } else if (tab === 'albums') {
+        tabAlbumsBtn.classList.add('active');
+        albumsContainer.classList.remove('hidden');
+        renderAlbumsView(albumsContainer);
+      } else if (tab === 'trash') {
+        tabTrashBtn.classList.add('active');
+        trashContainer.classList.remove('hidden');
+        renderTrashView(trashContainer);
+      }
+    }
 
-    // Initialize views & upload manager
+    tabPhotosBtn.addEventListener('click', () => switchTab('photos'));
+    tabAlbumsBtn.addEventListener('click', () => switchTab('albums'));
+    tabTrashBtn.addEventListener('click', () => switchTab('trash'));
+
     uploadManager.init();
     renderPhotosView(photosContainer);
   </script>

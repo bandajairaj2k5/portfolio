@@ -1,9 +1,10 @@
 /**
  * trashView.js - Trash Management View for Personal Cloud
- * Adapted for Portfolio Cloud Subsystem with dynamic API_BASE, Bearer tokens & Media tickets.
+ * Supports Restore (single & bulk) and Delete Forever (single, bulk & Empty Trash).
  */
 
 import { showToast } from './toast.js';
+import { confirmDialog } from './modal.js';
 import { cloudFetch, getMediaUrl } from './api.js';
 
 let trashedItems = [];
@@ -23,7 +24,7 @@ export async function renderTrashView(container) {
         <button id="empty-trash-btn" class="btn btn-danger btn-xs">Empty Trash</button>
       </div>
 
-      <!-- Header with bulk restore actions -->
+      <!-- Header with bulk restore & delete-forever actions -->
       <div class="trash-header flex items-center justify-between mb-4">
         <div>
           <h1 class="text-xl font-bold">Trash</h1>
@@ -53,13 +54,19 @@ function setupTrashEvents(container) {
       showToast('Trash is already empty');
       return;
     }
-    if (!confirm('Permanently delete all items in Trash? This cannot be undone.')) return;
+    const ok = await confirmDialog({
+      title: 'Empty Trash',
+      message: 'Permanently delete all items in Trash? This cannot be undone.',
+      confirmText: 'Delete Forever',
+      isDanger: true,
+    });
+    if (!ok) return;
 
     try {
       const res = await cloudFetch('/api/media/trash', { method: 'DELETE' });
       if (res.ok) {
         showToast('Trash emptied permanently');
-        loadTrash(container);
+        await loadTrash(container);
       } else {
         showToast('Failed to empty trash', { type: 'error' });
       }
@@ -77,12 +84,12 @@ function setupTrashEvents(container) {
       const res = await cloudFetch('/api/media/restore', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids }),
+        body: JSON.stringify({ item_ids: ids }),
       });
       if (res.ok) {
         showToast(`Restored ${ids.length} item${ids.length === 1 ? '' : 's'}`);
         window.dispatchEvent(new CustomEvent('media-uploaded'));
-        loadTrash(container);
+        await loadTrash(container);
       } else {
         showToast('Failed to restore items', { type: 'error' });
       }
@@ -95,17 +102,23 @@ function setupTrashEvents(container) {
   container.querySelector('#trash-bulk-delete-btn')?.addEventListener('click', async () => {
     if (selectedTrashIds.size === 0) return;
     const ids = Array.from(selectedTrashIds);
-    if (!confirm(`Permanently delete ${ids.length} selected item(s)? This cannot be undone.`)) return;
+    const ok = await confirmDialog({
+      title: 'Delete Forever',
+      message: `Permanently delete ${ids.length} selected item(s)? This cannot be undone.`,
+      confirmText: 'Delete Forever',
+      isDanger: true,
+    });
+    if (!ok) return;
 
     try {
       const res = await cloudFetch('/api/media/trash', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids }),
+        body: JSON.stringify({ item_ids: ids }),
       });
       if (res.ok) {
         showToast(`Permanently deleted ${ids.length} items`);
-        loadTrash(container);
+        await loadTrash(container);
       } else {
         showToast('Failed to delete items', { type: 'error' });
       }
@@ -149,15 +162,16 @@ async function loadTrash(container) {
       const thumbUrl = await getMediaUrl(`/api/media/thumb/${item.id}?size=320`);
 
       html += `
-        <div class="photo-card ${isSelected ? 'selected' : ''}" data-id="${item.id}">
+        <div class="photo-card trash-card ${isSelected ? 'selected' : ''}" data-id="${item.id}">
           <div class="photo-card-aspect">
-            <img class="photo-card-img" src="${thumbUrl}" alt="${item.filename}" loading="lazy" />
+            <img class="photo-card-img" src="${thumbUrl}" alt="${item.original_name || item.filename}" loading="lazy" />
             ${isVideo ? '<div class="video-indicator">▶ VIDEO</div>' : ''}
             <div class="photo-select-checkbox ${isSelected ? 'checked' : ''}" aria-label="Select item">
               ${isSelected ? '✓' : ''}
             </div>
-            <div class="trash-actions-overlay">
+            <div class="trash-actions-overlay flex gap-1" style="position:absolute;bottom:6px;right:6px;z-index:6;">
               <button class="btn btn-primary btn-xs restore-single-btn" data-id="${item.id}">Restore</button>
+              <button class="btn btn-danger btn-xs purge-single-btn" data-id="${item.id}">Delete Forever</button>
             </div>
           </div>
         </div>
@@ -175,7 +189,6 @@ async function loadTrash(container) {
 }
 
 function bindTrashCardEvents(container) {
-  // Single restore buttons
   container.querySelectorAll('.restore-single-btn').forEach((btn) => {
     btn.addEventListener('click', async (e) => {
       e.stopPropagation();
@@ -184,12 +197,12 @@ function bindTrashCardEvents(container) {
         const res = await cloudFetch('/api/media/restore', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ids: [id] }),
+          body: JSON.stringify({ item_ids: [id] }),
         });
         if (res.ok) {
           showToast('Item restored to library');
           window.dispatchEvent(new CustomEvent('media-uploaded'));
-          loadTrash(container);
+          await loadTrash(container);
         } else {
           showToast('Failed to restore item', { type: 'error' });
         }
@@ -199,7 +212,36 @@ function bindTrashCardEvents(container) {
     });
   });
 
-  // Card select click
+  container.querySelectorAll('.purge-single-btn').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.id, 10);
+      const ok = await confirmDialog({
+        title: 'Delete Forever',
+        message: 'Permanently delete this item? This cannot be undone.',
+        confirmText: 'Delete Forever',
+        isDanger: true,
+      });
+      if (!ok) return;
+
+      try {
+        const res = await cloudFetch('/api/media/trash', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ item_ids: [id] }),
+        });
+        if (res.ok) {
+          showToast('Item deleted forever');
+          await loadTrash(container);
+        } else {
+          showToast('Failed to delete item', { type: 'error' });
+        }
+      } catch {
+        showToast('Network error', { type: 'error' });
+      }
+    });
+  });
+
   container.querySelectorAll('.photo-card').forEach((card) => {
     card.addEventListener('click', () => {
       const id = parseInt(card.dataset.id, 10);
