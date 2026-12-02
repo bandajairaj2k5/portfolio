@@ -17,16 +17,25 @@ Static personal portfolio website with the **ARCHIE** engineering assistant and 
 
 ## Local Development
 
-Install dependencies once and start the local Node server (`server.js`):
+Install dependencies once, then run the local Node server (`server.js`):
 
-```bash
-npm install
-npm run dev
-```
+- **Normal Portfolio & ARCHIE development** (default port `3000`):
+  ```bash
+  npm install
+  npm run dev
+  ```
+  Opens on `http://localhost:3000`. Serves `index.html`, `404.html`, `assets/`, `data/`, and `cloud/`, and handles `POST /api/chat` locally (loading `GEMINI_API_KEY` from `.env.local` / `.env` if present).
 
-- Opens on `http://localhost:3000` (or set `PORT=8080`).
-- Serves `index.html`, `404.html`, `assets/`, `data/`, and `cloud/` and handles `POST /api/chat` locally (loading `GEMINI_API_KEY` from `.env.local` / `.env` if present).
-- Note: To test `cloud/*` against your phone from `http://localhost:8080`, `CLOUD_DEV_ORIGIN=1` must be temporarily enabled in the phone `.env`.
+- **Local My Cloud integration with the phone backend** (port `8080`):
+  ```bash
+  # Bash / macOS / Linux
+  PORT=8080 npm run dev
+  ```
+  ```powershell
+  # Windows PowerShell
+  $env:PORT="8080"; npm run dev
+  ```
+  **Why port `8080` is required:** When `CLOUD_DEV_ORIGIN=1` is enabled in the phone's `~/musicapp/.env`, the Flask backend's `DEV_ORIGIN_REGEX` strictly allowlists only `http://localhost:8080` and `http://127.0.0.1:8080` for cross-origin CORS requests (default port `3000` is rejected by CORS).
 
 ## Deployment
 
