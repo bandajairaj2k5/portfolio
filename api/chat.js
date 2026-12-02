@@ -21,8 +21,10 @@ PERSONALITY & BEHAVIOR:
   4. IoT Weather Station & Cloud Dashboard
   5. Ultrasonic Radar System
   6. ESP32 Home Automation System
-  7. BUNNY — Personal Assistant Server
+  7. BUNNY — Personal Assistant Server (Moto G 5G / Termux)
   8. NARADH — Personal AI Task Router
+- Active Portfolio Subsystem:
+  - My Cloud: Self-hosted Photos, Videos & Music cloud running on a Motorola Moto G 5G (Termux, Python, Flask, Waitress, SQLite, Cloudflare Quick Tunnel, GitHub cloud-state branch) accessed directly from /cloud/ on this portfolio.
 
 RESTRICTIONS:
 - Never invent project details or claim that Jairaj built something that is not in the portfolio.
@@ -80,9 +82,77 @@ function parseBody(req) {
   return {};
 }
 
-function buildFallbackReply(prompt, activeContext) {
+function sanitizeHistory(rawHistory) {
+  if (!Array.isArray(rawHistory)) return [];
+  return rawHistory
+    .slice(-8)
+    .filter((m) => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
+    .map((m) => ({
+      role: m.role,
+      text: m.text.trim().slice(0, MAX_PROMPT_LENGTH),
+    }));
+}
+
+function getKnowledgeEntityById(id) {
+  if (!id) return null;
+  if (id === 'my-cloud') return portfolioKnowledge.myCloud || null;
+  return (portfolioKnowledge.projects || []).find((x) => x.id === id) || null;
+}
+
+function resolveFollowUpAspect(entity, normalized) {
+  if (!entity || !entity.detail) return null;
+  const d = entity.detail;
+
+  if (/\b(challenge|challenges|difficult|hard|problem|issue|faced|struggle)\b/i.test(normalized)) {
+    return `${entity.title} — Challenges:\n\n• ${d.challenges}`;
+  }
+  if (/\b(architecture|how does it work|how it works|design|flow|solution|work)\b/i.test(normalized)) {
+    return `${entity.title} — Architecture & Solution:\n\n• Overview: ${d.overview}\n• How it works: ${d.solution}`;
+  }
+  if (/\b(tech|stack|hardware|software|tools|components|used|built with)\b/i.test(normalized)) {
+    const hw = Array.isArray(d.hardware) ? d.hardware.join(', ') : '';
+    const sw = Array.isArray(d.software) ? d.software.join(', ') : '';
+    return `${entity.title} — Tech Stack:\n\n• Hardware: ${hw}\n• Software: ${sw}`;
+  }
+  if (/\b(result|results|outcome|learned|takeaway|impact)\b/i.test(normalized)) {
+    return `${entity.title} — Results:\n\n• ${d.results}`;
+  }
+  if (/^(details|details of it|tell me more|more details|explain further|explain it|show details|give details|deep dive|more info|tell me about it)$/i.test(normalized) ||
+      normalized.includes('details of it') || normalized.includes('tell me more') || normalized.includes('more details') || normalized.includes('deep dive')) {
+    return `${entity.title} (${entity.category}):\n\n• Overview: ${d.overview}\n• Architecture: ${d.solution}\n• Challenges: ${d.challenges}\n• Results: ${d.results}`;
+  }
+  return null;
+}
+
+function buildFallbackReply(prompt, activeContext, history = []) {
   const normalized = prompt.toLowerCase().trim();
-  const { profile, skills, projects, certifications, recruiterHints } = portfolioKnowledge;
+  const { profile, skills, projects, myCloud, certifications, recruiterHints } = portfolioKnowledge;
+
+  // Resolve active context either from explicit activeContext or recent user/model history
+  let resolvedContextId = activeContext || null;
+  if (!resolvedContextId && history.length > 0) {
+    const joined = history.map((h) => h.text.toLowerCase()).join(' ');
+    if (joined.includes('my cloud') || joined.includes('moto g 5g')) resolvedContextId = 'my-cloud';
+    else {
+      const matched = projects.find((p) => joined.includes(p.title.toLowerCase()) || joined.includes(p.id.replace(/-/g, ' ')));
+      if (matched) resolvedContextId = matched.id;
+    }
+  }
+
+  // Follow-up aspect resolution on active topic before keyword fallback
+  const activeEntity = getKnowledgeEntityById(resolvedContextId);
+  const followUpText = resolveFollowUpAspect(activeEntity, normalized);
+  if (followUpText) {
+    return { reply: followUpText, context: resolvedContextId };
+  }
+
+  // My Cloud (Moto G 5G)
+  if (normalized.includes('my cloud') || normalized.includes('moto g') || normalized.includes('5g') || normalized.includes('photos') || normalized.includes('music') || normalized.includes('cloud')) {
+    return {
+      reply: `${myCloud.title}:\n\n• ${myCloud.highlights[0]}\n• ${myCloud.highlights[1]}\n• ${myCloud.highlights[2]}`,
+      context: 'my-cloud'
+    };
+  }
 
   // Quadcopter Flight Controller
   if (normalized.includes('quadcopter') || normalized.includes('flight controller')) {
@@ -138,11 +208,11 @@ function buildFallbackReply(prompt, activeContext) {
     };
   }
 
-  // BUNNY
+  // BUNNY (Termux automation on Moto G 5G)
   if (normalized.includes('bunny') || normalized.includes('termux') || normalized.includes('telegram')) {
     const p = projects.find(x => x.id === 'bunny-assistant-server');
     return {
-      reply: `BUNNY — Personal Assistant Server (${p.category}):\n\n• Converted an old Android phone into a lightweight always-on server using Termux, Python, and SQLite.\n• Built a job-search pipeline with scheduled searches, scoring, filtering, and delivery through a Telegram bot.`,
+      reply: `BUNNY — Personal Assistant Server (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
       context: 'bunny-assistant-server'
     };
   }
@@ -233,6 +303,7 @@ export default async function handler(req, res) {
       ? body.message.trim()
       : '';
   const activeContext = typeof body.activeContext === 'string' ? body.activeContext.trim() : null;
+  const history = sanitizeHistory(body.history);
 
   if (!prompt) {
     return res.status(400).json({ error: 'Please enter a question before sending.' });
@@ -245,7 +316,7 @@ export default async function handler(req, res) {
   const apiKey = process.env.GEMINI_API_KEY || '';
   const hasValidApiKey = Boolean(apiKey && apiKey !== 'your_gemini_api_key_here');
 
-  const fallbackResult = buildFallbackReply(prompt, activeContext);
+  const fallbackResult = buildFallbackReply(prompt, activeContext, history);
 
   if (!hasValidApiKey) {
     return res.status(200).json({ reply: fallbackResult.reply, context: fallbackResult.context });
@@ -253,9 +324,19 @@ export default async function handler(req, res) {
 
   try {
     const ai = new GoogleGenAI({ apiKey });
+    const contents = history.map((h) => ({
+      role: h.role,
+      parts: [{ text: h.text }],
+    }));
+    const contextNote = activeContext ? `[Active conversation topic: ${activeContext}]\n` : '';
+    contents.push({
+      role: 'user',
+      parts: [{ text: `${contextNote}${prompt}` }],
+    });
+
     const response = await ai.models.generateContent({
       model: 'gemini-2.0-flash',
-      contents: prompt,
+      contents,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
       }

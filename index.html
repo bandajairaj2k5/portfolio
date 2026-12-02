@@ -1382,16 +1382,16 @@
         title: 'BUNNY — Personal Assistant Server',
         status: 'done',
         statusText: 'SYSTEM STATUS: WORKING ✓',
-        shortDesc: 'Converted an old Android phone into an always-on server using Termux, Python, and SQLite for automated job search & Telegram bot delivery.',
-        tags: ['Python', 'Termux', 'SQLite', 'Telegram Bot API', 'Android'],
+        shortDesc: 'Converted a Motorola Moto G 5G into an always-on Termux server using Python and SQLite for automated job search & Telegram delivery (later evolved into My Cloud).',
+        tags: ['Moto G 5G', 'Python', 'Termux', 'SQLite', 'Telegram Bot API'],
         detail: {
-          overview: 'Repurposed an old Android phone into an always-on server environment using Termux, Python, and SQLite. Built an automated job-search pipeline that queries, scores, filters listings, and delivers notifications via a Telegram bot.',
+          overview: 'Repurposed a Motorola Moto G 5G into an always-on Termux Linux server using Python and SQLite. Built an automated job-search pipeline that queries, scores, filters listings, and delivers notifications via a Telegram bot, and later expanded the device to host My Cloud.',
           problem: 'Unused hardware often goes to waste, while hosting custom background automation tools on cloud VMs incurs continuous hosting costs.',
-          solution: 'Leveraged Termux Linux environment on Android to run a Python daemon, SQLite database, scheduled cron pipelines, and Telegram Bot API integration.',
-          hardware: ['Android Smartphone (Termux Environment)', 'Power Supply'],
+          solution: 'Leveraged Termux Linux environment on Motorola Moto G 5G to run Python daemons, SQLite databases, scheduled pipelines, and Telegram Bot API integration.',
+          hardware: ['Motorola Moto G 5G (Termux Environment)', 'USB Power Supply'],
           software: ['Python 3', 'Termux Linux', 'SQLite', 'Telegram Bot API', 'REST APIs'],
-          challenges: 'Managing Android OS battery optimization and background process killing to ensure 24/7 uptime.',
-          results: 'Low-footprint, 24/7 server running automated pipelines and Telegram bot delivery with zero cloud hosting cost.',
+          challenges: 'Managing Android OS battery optimization and background process killing to ensure 24/7 uptime on the Moto G 5G.',
+          results: 'Low-footprint, 24/7 phone server running automated pipelines and Telegram bot delivery with zero cloud hosting cost.',
           learned: 'Linux administration on ARM Android devices, background daemon management, database deduplication, and automated Telegram bot workflows.'
         }
       },
@@ -1689,6 +1689,49 @@
     }
 
     let activeProjectContext = null;
+    const archieHistory = [];
+
+    const myCloudKnowledge = {
+      id: 'my-cloud',
+      title: 'My Cloud — Phone-Hosted Media & Music Cloud',
+      statusText: 'LIVE ON MOTO G 5G',
+      detail: {
+        overview: 'Self-hosted personal cloud running on a Motorola Moto G 5G (Termux, Python, Flask, Waitress, FFmpeg, SQLite) serving Music, Photos, and Videos directly to the /cloud/ frontend on GitHub Pages.',
+        problem: 'Cloud storage subscriptions are recurring while media already lives on personal hardware behind CGNAT/dynamic IPs.',
+        solution: 'On the Moto G 5G, tunnel.sh launches a Cloudflare Quick Tunnel, verifies /healthz, and pushes the active trycloudflare URL to the cloud-state GitHub branch. The portfolio fetches cloud.json, logs in via Bearer token, and streams media via 5-minute signed tickets.',
+        hardware: ['Motorola Moto G 5G (Termux Linux)'],
+        software: ['Python 3', 'Flask', 'Waitress', 'SQLite', 'FFmpeg', 'Cloudflare Quick Tunnel', 'yt-dlp'],
+        challenges: 'Handling ephemeral trycloudflare tunnel restarts, strict cross-origin CORS between GitHub Pages and the phone, Android background process limits, and chunked resumable uploads on mobile links.',
+        results: 'Zero-fee private cloud with 1 MB chunked uploads, dual WebP thumbnails, RFC 7233 byte-range video/audio streaming, folders/albums, and 30-day soft trash.',
+        learned: 'Cross-origin Bearer + short-lived media ticket auth, resilient tunnel discovery, and lightweight WSGI streaming on ARM Android.'
+      }
+    };
+
+    function getActiveKnowledgeEntity(id) {
+      if (!id) return null;
+      if (id === 'my-cloud') return myCloudKnowledge;
+      return projects.find(item => item.id === id) || null;
+    }
+
+    function resolveLocalFollowUpAspect(entity, normalized) {
+      if (!entity || !entity.detail) return null;
+      const d = entity.detail;
+      if (/\b(challenge|challenges|difficult|hard|problem|issue|faced|struggle)\b/i.test(normalized)) {
+        return `${entity.title} — Challenges:\n\n• ${d.challenges || d.problem}`;
+      }
+      if (/\b(architecture|how does it work|how it works|design|flow|solution|work)\b/i.test(normalized)) {
+        return `${entity.title} — Architecture & Solution:\n\n• Overview: ${d.overview}\n• Solution: ${d.solution}`;
+      }
+      if (/\b(tech|stack|hardware|software|tools|components|used|built with)\b/i.test(normalized)) {
+        const hw = Array.isArray(d.hardware) ? d.hardware.join(', ') : '';
+        const sw = Array.isArray(d.software) ? d.software.join(', ') : '';
+        return `${entity.title} — Tech Stack:\n\n• Hardware: ${hw}\n• Software: ${sw}`;
+      }
+      if (/\b(result|results|outcome|learned|takeaway|impact)\b/i.test(normalized)) {
+        return `${entity.title} — Results & Takeaways:\n\n• Results: ${d.results}\n• Learned: ${d.learned || ''}`;
+      }
+      return null;
+    }
 
     function getLocalProjectDeepDive(p) {
       let reply = `DETAILED BREAKDOWN: ${p.title} (${p.statusText})\n\n`;
@@ -1705,15 +1748,17 @@
 
     function resolveLocalArchieReply(prompt) {
       const normalized = prompt.toLowerCase().trim();
-      const isFollowUp = /^(details|details of it|tell me more|more details|explain further|explain it|show details|give details|how does it work|deep dive|more info|tell me about it)$/i.test(normalized) ||
+      const isGeneralFollowUp = /^(details|details of it|tell me more|more details|explain further|explain it|show details|give details|how does it work|deep dive|more info|tell me about it)$/i.test(normalized) ||
                          normalized.includes('details of it') || normalized.includes('tell me more') || normalized.includes('more details') || normalized.includes('deep dive');
 
-      if (isFollowUp && activeProjectContext) {
-        const p = projects.find(item => item.id === activeProjectContext);
-        if (p) return getLocalProjectDeepDive(p);
+      if (activeProjectContext) {
+        const activeEntity = getActiveKnowledgeEntity(activeProjectContext);
+        const aspectReply = resolveLocalFollowUpAspect(activeEntity, normalized);
+        if (aspectReply) return aspectReply;
+        if (isGeneralFollowUp && activeEntity) return getLocalProjectDeepDive(activeEntity);
       }
 
-      if (isFollowUp) {
+      if (isGeneralFollowUp) {
         const qc = projects.find(item => item.id === 'quadcopter-flight-controller');
         activeProjectContext = 'quadcopter-flight-controller';
         return getLocalProjectDeepDive(qc);
@@ -1749,9 +1794,14 @@
         return 'ESP32 Home Automation System (College Project):\n\n• Developed remote monitoring and control through the Blynk app over Wi-Fi.\n• Tested connectivity and command reliability over Wi-Fi.\n\n(Ask "details of it" for full breakdown!)';
       }
 
+      if (normalized.includes('my cloud') || normalized.includes('moto g') || normalized.includes('5g') || normalized.includes('photos') || normalized.includes('music') || normalized.includes('cloud')) {
+        activeProjectContext = 'my-cloud';
+        return 'My Cloud — Phone-Hosted Media & Music Cloud (Motorola Moto G 5G):\n\n• Self-hosted Photos, Videos, and Music server running directly on a Motorola Moto G 5G via Termux, Python, Flask, Waitress, and SQLite.\n• Uses Cloudflare Quick Tunnel + GitHub cloud-state discovery with Bearer auth and 5-minute signed media tickets.\n\n(Ask "explain the architecture" or "what challenges did you face?" for more!)';
+      }
+
       if (normalized.includes('bunny') || normalized.includes('termux') || normalized.includes('telegram')) {
         activeProjectContext = 'bunny-assistant-server';
-        return 'BUNNY — Personal Assistant Server (Personal Project):\n\n• Converted an old Android phone into a lightweight always-on server using Termux, Python, and SQLite.\n• Built a job-search pipeline with scheduled searches, scoring, filtering, and delivery through a Telegram bot.\n\n(Ask "details of it" for full breakdown!)';
+        return 'BUNNY — Personal Assistant Server (Moto G 5G / Termux):\n\n• Converted a Motorola Moto G 5G into a lightweight always-on Termux server using Python and SQLite (later evolved into My Cloud).\n• Built a job-search pipeline with scheduled searches, scoring, filtering, and delivery through a Telegram bot.\n\n(Ask "details of it" or "what challenges did you face?" for full breakdown!)';
       }
 
       if (normalized.includes('naradh') || normalized.includes('router') || normalized.includes('task router')) {
@@ -1767,7 +1817,11 @@
         const response = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: promptText, activeContext: activeProjectContext })
+          body: JSON.stringify({
+            prompt: promptText,
+            activeContext: activeProjectContext,
+            history: archieHistory.slice(-8)
+          })
         });
 
         const data = await response.json().catch(() => ({}));
@@ -1809,6 +1863,9 @@
 
       try {
         const reply = await callServerChat(text);
+        archieHistory.push({ role: 'user', text });
+        archieHistory.push({ role: 'model', text: reply });
+        if (archieHistory.length > 16) archieHistory.splice(0, archieHistory.length - 16);
         document.getElementById(loadingId)?.remove();
         appendArchieMessage(reply.startsWith('ERROR:') ? reply.replace('ERROR: ', '') : reply, 'system');
         if (reply.startsWith('ERROR:')) {
