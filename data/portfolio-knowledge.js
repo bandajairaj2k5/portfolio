@@ -160,10 +160,10 @@ export const portfolioKnowledge = {
       title: 'IoT Weather Station',
       category: 'IoT',
       tech: ['ESP32', 'DHT22', 'ThingSpeak'],
-      repo: 'https://github.com/bandajairaj2k5/IoT-Weather-Station-ESP32',
+      repo: 'https://github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak',
       highlights: [
         'Interfaced a DHT22 sensor with ESP32 to collect temperature and humidity readings and publish them to ThingSpeak.',
-        'Repository: github.com/bandajairaj2k5/IoT-Weather-Station-ESP32'
+        'Repository: github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak'
       ],
       detail: {
         overview: 'Interfaced a DHT22 sensor with ESP32 to collect temperature and humidity readings and publish them to ThingSpeak.',
@@ -171,7 +171,7 @@ export const portfolioKnowledge = {
         hardware: ['ESP32', 'DHT22 Sensor'],
         software: ['Embedded C / C++', 'ThingSpeak API', 'Wi-Fi'],
         challenges: 'Handling DHT22 read timing and temporary Wi-Fi dropouts without stalling telemetry.',
-        results: 'Reliable temperature and humidity logging on ThingSpeak (github.com/bandajairaj2k5/IoT-Weather-Station-ESP32).'
+        results: 'Reliable temperature and humidity logging on ThingSpeak (github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak).'
       }
     },
     {
