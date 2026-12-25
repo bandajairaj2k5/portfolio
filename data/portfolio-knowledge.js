@@ -2,12 +2,12 @@ export const portfolioKnowledge = {
   profile: {
     name: 'Banda Jairaj',
     role: 'Electronics & Communication Engineering Student | Embedded Systems • Firmware • IoT • Robotics',
-    objective: 'ECE student graduating in 2027 with hands-on project experience in embedded firmware, microcontroller-based systems, IoT and robotics. Built and tested projects on ESP32, ESP8266, STM32 and Arduino, including register-level bare-metal drivers. Completed an industrial training program in Robotics and AI (2026). Seeking roles in embedded software, firmware validation, test engineering or related electronics work.',
-    summary: 'ECE student graduating in 2027 with hands-on experience in bare-metal STM32 drivers, quadcopter PCB/firmware bring-up, ESP32/ESP8266 IoT systems, Robotics & AI industrial training (2026), and self-hosted Python/Termux systems.',
+    objective: 'Final-year ECE student (2027) with project experience in embedded firmware, microcontroller systems, IoT and robotics using ESP32, ESP8266, STM32, Arduino, C/C++ and Python. Seeking internship or entry-level roles in embedded systems.',
+    summary: 'Final-year ECE student (2027) with hands-on experience in UAV flight controller PCB/firmware bring-up, self-hosted edge media cloud, ESP32/ESP8266 IoT systems, bare-metal STM32 GPIO drivers, and Robotics & AI industrial training (2026).',
     education: [
-      { degree: 'B.Tech, Electronics & Communication Engineering', institution: 'Keshav Memorial College of Engineering (JNTUH), Hyderabad', year: 'Expected 2027' },
-      { degree: 'Intermediate (MPC)', institution: 'Narayana Junior College, Hyderabad', year: '2023' },
-      { degree: 'ICSE', institution: 'Sri Sai Public School, Habsiguda, Hyderabad', year: '2021' }
+      { degree: 'B.Tech, Electronics & Communication Engineering', institution: 'Keshav Memorial College of Engineering (JNTUH), Hyderabad', year: 'Expected 2027', cgpa: '6.05' },
+      { degree: 'Intermediate (MPC)', institution: 'Narayana Junior College, Hyderabad', year: '2023', score: '85%' },
+      { degree: 'ICSE', institution: 'Sri Sai Public School, Habsiguda, Hyderabad', year: '2021', score: '80%' }
     ],
     contact: {
       email: 'bandajairaj2k5@gmail.com',
@@ -20,11 +20,11 @@ export const portfolioKnowledge = {
     }
   },
   skills: {
-    languages: ['Embedded C (basics)', 'Python', 'Assembly (basic, STM32)'],
+    languages: ['Embedded C (basics)', 'C++', 'Python'],
     embeddedPlatforms: ['ESP32', 'ESP8266', 'STM32F411 (BlackPill)', 'Arduino'],
-    testingAndDebug: ['Bare-metal register-level debugging', 'Functional testing', 'Git/GitHub', 'Build/test scripting'],
-    iotAndInterfaces: ['Blynk', 'ThingSpeak', 'SinricPro', 'DHT22', 'Ultrasonic sensors', 'Motor drivers (TB6612FNG, DRV8833)', 'Wi-Fi'],
-    softwareAndAi: ['Python', 'Flask', 'Termux', 'Telegram Bot API', 'Gemini API', 'Groq API'],
+    testingAndDebug: ['Bare-metal register-level debugging', 'Functional testing', 'Git/GitHub'],
+    iotAndInterfaces: ['Blynk', 'SinricPro', 'ThingSpeak', 'DHT22', 'Ultrasonic sensors', 'Motor drivers'],
+    softwareAndAi: ['Flask', 'Termux', 'Gemini API'],
     other: ['ROS 2 (in progress)', 'FreeRTOS basics', 'CAN bus fundamentals', 'Sensor interfacing']
   },
   myCloud: {
@@ -49,240 +49,168 @@ export const portfolioKnowledge = {
   },
   projects: [
     {
-      id: 'stm32-baremetal-drivers',
-      title: 'STM32 Bare-Metal GPIO & Button Input Drivers',
-      category: 'Embedded Systems',
-      tech: ['STM32F411 (BlackPill)', 'C', 'Assembly'],
+      id: 'uav-flight-controller',
+      title: 'UAV Flight Controller: PCB & Embedded Firmware',
+      category: 'Personal Project',
+      tech: ['Embedded firmware', 'PCB design'],
       highlights: [
-        'Wrote bare-metal LED-blink and button-input drivers using direct register manipulation, without HAL or CMSIS.',
-        'Verified peripheral behaviour against the reference-manual register map and debugged GPIO configuration at register level.'
+        'A flight controller: the board that reads a drone’s motion and drives its motors.',
+        'Worked on the schematic, PCB and firmware bring-up, then tested the firmware on hardware.'
       ],
       detail: {
-        overview: 'Developed bare-metal LED-blink and button-input drivers for STM32F411 (BlackPill) using direct register manipulation without HAL or CMSIS.',
-        solution: 'Configured RCC clock gating and GPIOx registers directly via bitwise operations in Embedded C and basic STM32 Assembly, verifying behaviour against the reference-manual register map.',
-        hardware: ['STM32F411 (BlackPill)', 'Onboard LED & Push Button', 'ST-Link V2'],
-        software: ['Embedded C', 'STM32 Assembly', 'Bare-Metal Register Map'],
-        challenges: 'Tracking exact reference-manual register offsets, bitfield positions, and debugging GPIO configuration at register level without HAL abstractions.',
-        results: 'Zero-overhead GPIO output and button-input drivers verified directly on STM32F411 hardware.'
+        overview: 'A flight controller: the board that reads a drone’s motion and drives its motors.',
+        solution: 'Worked on the schematic, PCB and firmware bring-up, then tested the firmware on hardware.',
+        hardware: ['Flight Controller PCB', 'Motion / IMU Sensors', 'Motors / ESCs'],
+        software: ['Embedded firmware', 'PCB design'],
+        challenges: 'Coordinating schematic design, PCB bring-up, and firmware testing on physical hardware.',
+        results: 'Tested the flight-controller firmware on hardware.'
       }
     },
     {
-      id: 'quadcopter-flight-controller',
-      title: 'Quadcopter Flight Controller',
-      category: 'Embedded Firmware & PCB',
-      tech: ['Embedded Firmware', 'PCB'],
+      id: 'self-hosted-edge-media-cloud',
+      title: 'Self-Hosted Edge Media Cloud',
+      category: 'Personal Project',
+      tech: ['Android', 'Termux', 'Python', 'Flask', 'Cloudflare'],
       highlights: [
-        'Worked across schematic design, PCB development and firmware bring-up for a flight-controller project.',
-        'Tested and validated firmware behaviour on hardware.'
+        'A private cloud for music, photos and videos that runs on an old Android phone.',
+        'Built a Flask server in Termux with resumable uploads and media streaming, linked via Cloudflare.'
       ],
       detail: {
-        overview: 'Worked across schematic design, PCB development, and firmware bring-up for a custom quadcopter flight-controller project.',
-        solution: 'Designed the schematic and PCB, brought up the board, and wrote and validated flight-controller firmware behaviour on physical hardware.',
-        hardware: ['STM32 MCU', 'IMU Sensor', 'Custom PCB', 'ESCs & Brushless Motors'],
-        software: ['Embedded Firmware', 'Embedded C', 'PWM / Sensor Interfacing'],
-        challenges: 'Bringing up custom PCB hardware, managing sensor noise, and validating firmware behaviour on physical hardware.',
-        results: 'Verified PCB bring-up and validated firmware behaviour on hardware.'
+        overview: 'A private cloud for music, photos and videos that runs on an old Android phone.',
+        solution: 'Built a Flask server in Termux with resumable uploads and media streaming, linked via Cloudflare.',
+        hardware: ['Android phone'],
+        software: ['Termux', 'Python', 'Flask', 'Cloudflare'],
+        challenges: 'Handling resumable uploads, media streaming, and remote access via Cloudflare on an old Android phone.',
+        results: 'Private cloud for music, photos and videos running on Android with resumable uploads and streaming.'
       }
     },
     {
-      id: 'esp32-rc-car',
-      title: 'ESP32 RC Car – Motor Control System',
-      category: 'Embedded & Motor Control',
-      tech: ['ESP32', 'TB6612FNG / DRV8833'],
+      id: 'iot-smart-home-automation',
+      title: 'IoT Smart Home Automation with Voice Control',
+      category: 'Personal Project',
+      tech: ['ESP32', 'ESP8266', 'Blynk', 'SinricPro', 'Google Assistant', 'Alexa'],
       highlights: [
-        'Implemented PWM-based DC motor control and tuned PWM timing for stable, responsive movement.',
-        'Debugged motor-driver interfacing through incremental functional testing.'
+        'Switches home appliances over Wi-Fi from a phone app or by voice command.',
+        'Used an ESP32 with the Blynk app, and an ESP8266 with SinricPro for Google Assistant and Alexa.'
       ],
       detail: {
-        overview: 'Built an ESP32-based RC car with PWM-based DC motor control using TB6612FNG and DRV8833 motor drivers.',
-        solution: 'Implemented PWM motor control channels, tuned PWM timing for stable movement, and debugged motor-driver interfacing via incremental functional testing.',
-        hardware: ['ESP32', 'TB6612FNG / DRV8833 Motor Drivers', 'DC Motors', 'Li-ion Battery'],
-        software: ['Embedded C / C++', 'ESP32 PWM', 'Functional Testing'],
-        challenges: 'Eliminating motor-driver interfacing issues and tuning PWM timing for smooth, responsive movement.',
-        results: 'Stable, responsive PWM motor control verified through incremental functional testing.'
+        overview: 'Switches home appliances over Wi-Fi from a phone app or by voice command.',
+        solution: 'Used an ESP32 with the Blynk app, and an ESP8266 with SinricPro for Google Assistant and Alexa.',
+        hardware: ['ESP32', 'ESP8266', 'Relay Module'],
+        software: ['Blynk', 'SinricPro', 'Google Assistant', 'Alexa', 'Wi-Fi'],
+        challenges: 'Maintaining reliable Wi-Fi connectivity across both phone-app control and voice-assistant platforms.',
+        results: 'Appliance switching over Wi-Fi via the Blynk app, Google Assistant, and Amazon Alexa.'
       }
     },
     {
-      id: 'ultrasonic-radar-system',
-      title: 'Ultrasonic Radar System',
-      category: 'Embedded & Sensors',
-      tech: ['ESP32', 'Ultrasonic Sensor', 'Servo'],
-      highlights: [
-        'Built a servo-driven ultrasonic scanner that sweeps the surrounding area and produces a distance-versus-angle scan.',
-        'Resolved sensor noise and timing issues during bring-up.'
-      ],
-      detail: {
-        overview: 'Built a servo-driven ultrasonic scanner on ESP32 that sweeps the surrounding area and produces a distance-versus-angle scan.',
-        solution: 'Synchronized servo angular sweeps with ultrasonic echo pulse timing and filtered noisy readings during bring-up.',
-        hardware: ['ESP32', 'Ultrasonic Sensor', 'Servo Motor'],
-        software: ['Embedded C / C++', 'Pulse Timing', 'Servo Control'],
-        challenges: 'Resolving sensor noise and timing issues during hardware bring-up.',
-        results: 'Reliable distance-versus-angle ultrasonic sweep scan.'
-      }
-    },
-    {
-      id: 'esp32-home-automation',
-      title: 'ESP32 Home Automation System',
-      category: 'IoT',
-      tech: ['ESP32', 'Blynk', 'IoT'],
-      highlights: [
-        'Developed a Wi-Fi home-automation setup with remote monitoring and control through the Blynk app.',
-        'Tested device connectivity and remote-control reliability over Wi-Fi.'
-      ],
-      detail: {
-        overview: 'Developed a Wi-Fi home-automation setup on ESP32 with remote monitoring and appliance control through the Blynk app.',
-        solution: 'Interfaced relays with ESP32 GPIOs, connected to Blynk over Wi-Fi, and tested device connectivity and remote-control reliability.',
-        hardware: ['ESP32', 'Relay Module'],
-        software: ['Embedded C / C++', 'Blynk', 'Wi-Fi'],
-        challenges: 'Ensuring reliable Wi-Fi connectivity and consistent remote-control state synchronization.',
-        results: 'Verified remote monitoring and control reliability over Wi-Fi.'
-      }
-    },
-    {
-      id: 'esp8266-voice-home-automation',
-      title: 'ESP8266 Voice-Controlled Home Automation',
-      category: 'IoT & Voice Control',
-      tech: ['ESP8266', 'SinricPro', 'Google Assistant', 'Alexa'],
-      highlights: [
-        'Integrated ESP8266-based appliance control with SinricPro, enabling voice control through Google Assistant and Amazon Alexa.'
-      ],
-      detail: {
-        overview: 'Built an ESP8266-based appliance control system integrated with SinricPro for hands-free voice control via Google Assistant and Amazon Alexa.',
-        solution: 'Configured SinricPro cloud callbacks on ESP8266 over Wi-Fi to switch appliance relays reliably from Google Assistant and Alexa voice commands.',
-        hardware: ['ESP8266', 'Relay Module'],
-        software: ['Embedded C / C++', 'SinricPro', 'Google Assistant', 'Amazon Alexa'],
-        challenges: 'Maintaining low-latency cloud command handling and reliable Wi-Fi reconnection on ESP8266.',
-        results: 'Responsive voice-controlled appliance switching through both Google Assistant and Amazon Alexa.'
-      }
-    },
-    {
-      id: 'iot-weather-station',
-      title: 'IoT Weather Station',
-      category: 'IoT',
+      id: 'iot-environmental-telemetry-node',
+      title: 'IoT Environmental Telemetry Node',
+      category: 'Personal Project',
       tech: ['ESP32', 'DHT22', 'ThingSpeak'],
       repo: 'https://github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak',
       highlights: [
-        'Interfaced a DHT22 sensor with ESP32 to collect temperature and humidity readings and publish them to ThingSpeak.',
-        'Repository: github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak'
+        'A weather station that records temperature and humidity and shows them online.',
+        'An ESP32 reads a DHT22 sensor and publishes the readings to a ThingSpeak cloud channel.'
       ],
       detail: {
-        overview: 'Interfaced a DHT22 sensor with ESP32 to collect temperature and humidity readings and publish them to ThingSpeak.',
-        solution: 'Implemented periodic DHT22 sampling on ESP32 and HTTP telemetry uploads to ThingSpeak.',
+        overview: 'A weather station that records temperature and humidity and shows them online.',
+        solution: 'An ESP32 reads a DHT22 sensor and publishes the readings to a ThingSpeak cloud channel.',
         hardware: ['ESP32', 'DHT22 Sensor'],
-        software: ['Embedded C / C++', 'ThingSpeak API', 'Wi-Fi'],
-        challenges: 'Handling DHT22 read timing and temporary Wi-Fi dropouts without stalling telemetry.',
-        results: 'Reliable temperature and humidity logging on ThingSpeak (github.com/bandajairaj2k5/IoT-Weather-Station-ESP32-ThingSpeak).'
+        software: ['ThingSpeak', 'Wi-Fi'],
+        challenges: 'Handling DHT22 read timing and reliable cloud publishing over Wi-Fi.',
+        results: 'Temperature and humidity readings recorded and displayed online on ThingSpeak.'
       }
     },
     {
-      id: 'bunny-assistant-server',
-      title: 'BUNNY – Personal Assistant Server',
-      category: 'Software & Automation',
-      tech: ['Python', 'Termux', 'Telegram Bot API'],
+      id: 'ultrasonic-obstacle-sensing-radar',
+      title: 'Ultrasonic Obstacle-Sensing Radar',
+      category: 'Personal Project',
+      tech: ['ESP32', 'C++', 'ultrasonic sensor', 'servo'],
       highlights: [
-        'Converted an Android phone into a lightweight always-on personal server using Termux and Python.',
-        'Built scheduling, monitoring and notification services with persistent state tracking and automatic restart/recovery.',
-        'Added a Telegram bot interface for remote commands.'
+        'Scans the area ahead and measures object distance at each angle, like a simple radar.',
+        'Mounted an ultrasonic sensor on a servo and handled sensor noise and timing in ESP32 firmware.'
       ],
       detail: {
-        overview: 'Converted an Android phone into a lightweight always-on personal server using Termux and Python, with scheduling, monitoring, notification services, and a Telegram bot interface.',
-        solution: 'Combined Termux Linux daemons, persistent state tracking, automatic restart/recovery, and Telegram Bot API remote commands.',
-        hardware: ['Android Phone (Termux)'],
-        software: ['Python', 'Termux', 'Telegram Bot API'],
-        challenges: 'Ensuring always-on reliability, persistent state tracking, and automatic restart/recovery on Android.',
-        results: 'Lightweight always-on personal server with scheduling, monitoring, and Telegram remote control.'
+        overview: 'Scans the area ahead and measures object distance at each angle, like a simple radar.',
+        solution: 'Mounted an ultrasonic sensor on a servo and handled sensor noise and timing in ESP32 firmware.',
+        hardware: ['ESP32', 'Ultrasonic sensor', 'Servo'],
+        software: ['C++', 'ESP32 firmware'],
+        challenges: 'Handling sensor noise and timing in ESP32 firmware during servo sweeps.',
+        results: 'Area scan measuring object distance at each angle.'
       }
     },
     {
-      id: 'personal-mobile-media-server',
-      title: 'Personal Mobile Media Server',
-      category: 'Software & Self-Hosted',
-      tech: ['Android', 'Termux', 'Python', 'Flask'],
+      id: 'pwm-motor-drive-rc-vehicle',
+      title: 'PWM Motor Drive System for an RC Vehicle',
+      category: 'Personal Project',
+      tech: ['ESP32', 'C++', 'TB6612FNG / DRV8833'],
       highlights: [
-        'Set up a Flask-based media server on an Android phone, with media served from phone storage.',
-        'Created a separate music-app service and worked with local-network access and ADB port forwarding.'
+        'Controls the speed and movement of a small remote-controlled car.',
+        'Drove DC motors with ESP32 PWM signals through a motor driver, tuned by step-by-step testing.'
       ],
       detail: {
-        overview: 'Set up a Flask-based media server on an Android phone in Termux, serving media from phone storage alongside a dedicated music-app service.',
-        solution: 'Built Flask endpoints for local media streaming, added a separate music-app service, and configured local-network access and ADB port forwarding.',
-        hardware: ['Android Phone (Termux)'],
-        software: ['Python', 'Flask', 'Termux', 'ADB Port Forwarding'],
-        challenges: 'Serving media reliably from Android storage over local-network access and ADB port forwarding.',
-        results: 'Self-hosted mobile media and music server running directly on Android.'
-      }
-    },
-    {
-      id: 'ai-industrial-chatbot',
-      title: 'AI Industrial Chatbot – PDF Knowledge Retrieval',
-      category: 'AI & Retrieval',
-      tech: ['Python', 'Groq API'],
-      highlights: [
-        'Built a retrieval-augmented question-answering prototype over six industrial PDFs, split into 619 text chunks.',
-        'Connected semantic retrieval to a Groq-hosted Qwen model to generate answers grounded in the indexed documents.'
-      ],
-      detail: {
-        overview: 'Built a retrieval-augmented question-answering prototype over six industrial PDFs split into 619 text chunks, connected to a Groq-hosted Qwen model.',
-        solution: 'Indexed six industrial PDFs into 619 text chunks with semantic retrieval and grounded Qwen generation via Groq API.',
-        hardware: ['Host PC'],
-        software: ['Python', 'Groq API (Qwen)', 'Semantic Retrieval / RAG'],
-        challenges: 'Chunking industrial PDFs cleanly (619 chunks) and grounding answers strictly in retrieved context.',
-        results: 'Working RAG question-answering prototype grounded in six indexed industrial documents.'
-      }
-    },
-    {
-      id: 'naradh-ai-task-router',
-      title: 'NARADH – Personal AI Task Router',
-      category: 'Full-Stack Web App',
-      tech: ['Full-Stack Web App', 'Node.js', 'Express', 'Gemini API'],
-      highlights: [
-        'Built a web app that classifies a user’s prompt and routes it to a suitable AI platform among eight supported platforms.',
-        'Implemented server-side Google OAuth verification and HttpOnly/SameSite session cookies; kept API keys on the server.',
-        'Manually tested authentication, routing and handoff flows end-to-end.'
-      ],
-      detail: {
-        overview: 'Built a full-stack web app that classifies a user’s prompt via Gemini API and routes it to the most suitable of eight supported AI platforms.',
-        solution: 'Implemented Node.js/Express backend routing, server-side Google OAuth verification, HttpOnly/SameSite session cookies, and server-side API key management.',
-        hardware: ['Host PC / Web Server'],
-        software: ['Node.js', 'Express', 'Gemini API', 'Google OAuth', 'HttpOnly/SameSite Cookies'],
-        challenges: 'Securing OAuth and session cookies cleanly while keeping API keys on the server and testing handoff flows end-to-end.',
-        results: 'Verified authentication, prompt classification, routing, and handoff flows across eight AI platforms.'
+        overview: 'Controls the speed and movement of a small remote-controlled car.',
+        solution: 'Drove DC motors with ESP32 PWM signals through a motor driver, tuned by step-by-step testing.',
+        hardware: ['ESP32', 'TB6612FNG / DRV8833', 'DC Motors'],
+        software: ['C++', 'ESP32 PWM'],
+        challenges: 'Tuning PWM signals and motor-driver interfacing through step-by-step testing.',
+        results: 'Speed and movement control of a small remote-controlled car.'
       }
     },
     {
       id: 'archie-portfolio-assistant',
-      title: 'ARCHIE – Portfolio AI Assistant',
-      category: 'AI & Web Front-End',
-      tech: ['Gemini API', 'Web Front-End'],
+      title: 'ARCHIE: LLM-Powered Portfolio Assistant',
+      category: 'Personal Project',
+      tech: ['JavaScript', 'Gemini API'],
       highlights: [
-        'Integrated a Gemini-backed AI assistant into the personal portfolio and designed a holographic-style interface.'
+        'A chat assistant on my portfolio website that answers questions about my work.',
+        'Connected a JavaScript web interface to Google’s Gemini model to generate the replies.'
       ],
       detail: {
-        overview: 'Integrated ARCHIE, a Gemini-backed AI assistant, into the personal portfolio with a holographic-style interactive interface and static fallback support.',
-        solution: 'Connected a serverless Gemini API chat endpoint (/api/chat) to structured portfolio knowledge with context-aware follow-up handling and a holographic UI.',
-        hardware: ['Web Browser / Serverless API'],
-        software: ['Gemini API', 'HTML / CSS / JavaScript', 'Node.js Serverless'],
-        challenges: 'Designing an engaging holographic UI and maintaining accurate, grounded answers with graceful fallback when static-hosted.',
-        results: 'Interactive portfolio assistant capable of answering recruiter questions about projects, skills, and background.'
+        overview: 'A chat assistant on my portfolio website that answers questions about my work.',
+        solution: 'Connected a JavaScript web interface to Google’s Gemini model to generate the replies.',
+        hardware: ['Web Browser'],
+        software: ['JavaScript', 'Gemini API'],
+        challenges: 'Connecting the web interface to Google’s Gemini model while keeping replies grounded in portfolio data.',
+        results: 'Interactive chat assistant on the portfolio website answering questions about Jairaj’s work.'
+      }
+    },
+    {
+      id: 'arm-cortex-m4-gpio-drivers',
+      title: 'ARM Cortex-M4 Register-Level GPIO Drivers',
+      category: 'Personal Project',
+      tech: ['STM32F411', 'C'],
+      highlights: [
+        'Controls an LED and reads a button on an STM32 board without vendor libraries (no HAL/CMSIS).',
+        'Wrote C code that sets clock and GPIO registers directly, using the reference-manual register map.'
+      ],
+      detail: {
+        overview: 'Controls an LED and reads a button on an STM32 board without vendor libraries (no HAL/CMSIS).',
+        solution: 'Wrote C code that sets clock and GPIO registers directly, using the reference-manual register map.',
+        hardware: ['STM32F411 (BlackPill)', 'LED & Push Button'],
+        software: ['C', 'Direct Register Manipulation (No HAL/CMSIS)'],
+        challenges: 'Setting clock and GPIO registers directly from the reference-manual register map without vendor libraries.',
+        results: 'LED control and button input working on STM32F411 without HAL or CMSIS.'
       }
     }
   ],
   training: [
     {
-      title: 'Robotics and Artificial Intelligence – Industrial Training Program (ROBO AI)',
+      title: 'ROBO AI: Robotics & AI Industrial Training Program',
       org: 'My Equation',
-      period: '7 Jul 2026 – 30 Sep 2026',
+      period: 'Jul–Sep 2026',
       details: 'Certificate of Appreciation; completed industrial projects; letter of endorsement issued 20 Nov 2026'
     }
   ],
   certifications: [
-    { name: 'Robotics and Artificial Intelligence – Industrial Training Program (ROBO AI), My Equation (7 Jul 2026 – 30 Sep 2026)' },
-    { name: 'JIJNASA National Certificate' },
-    { name: 'Aigen Labs Certification' },
-    { name: 'Outskill Certification' },
-    { name: 'KMCE Certification' }
+    { name: 'ROBO AI: Robotics & AI Industrial Training Program, My Equation (Jul–Sep 2026)' },
+    { name: 'JIJNASA National Event, Electronics (2024)' },
+    { name: 'Aigen Labs, Drone Training and UAV Basics (2024)' },
+    { name: 'Outskill, Python and AI Fundamentals (2026)' },
+    { name: 'KMCE, Hackathon (2024)' }
   ],
   recruiterHints: {
-    whyHire: 'ECE student graduating in 2027 with hands-on experience in bare-metal STM32 register-level drivers, quadcopter PCB/firmware bring-up, ESP32/ESP8266 IoT systems, Robotics & AI industrial training (2026), and Python/AI tooling.',
-    bestFitRoles: ['Embedded Software Engineer', 'Firmware Validation Engineer', 'Test Engineer', 'Embedded Systems / IoT Engineer']
+    whyHire: 'Final-year ECE student (2027) with hands-on project experience in embedded firmware, microcontroller systems, IoT and robotics using ESP32, ESP8266, STM32, Arduino, C/C++ and Python.',
+    bestFitRoles: ['Embedded Systems Intern', 'Embedded Software Engineer', 'Firmware Validation Engineer', 'Test Engineer']
   }
 };

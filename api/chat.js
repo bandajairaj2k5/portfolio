@@ -14,19 +14,15 @@ PERSONALITY & BEHAVIOR:
 - Never exaggerate Jairaj's experience or invent details.
 - Provide SPECIFIC, RELEVANT, AND DISTINCT answers tailored to the exact question asked by the user.
 - When listing projects, skills, certifications, or options, ALWAYS use clean bulleted or numbered formatting.
-- The 12 official projects on Jairaj's resume are:
-  1. STM32 Bare-Metal GPIO & Button Input Drivers
-  2. Quadcopter Flight Controller
-  3. ESP32 RC Car – Motor Control System
-  4. Ultrasonic Radar System
-  5. ESP32 Home Automation System
-  6. ESP8266 Voice-Controlled Home Automation
-  7. IoT Weather Station
-  8. BUNNY – Personal Assistant Server
-  9. Personal Mobile Media Server
-  10. AI Industrial Chatbot – PDF Knowledge Retrieval
-  11. NARADH – Personal AI Task Router
-  12. ARCHIE – Portfolio AI Assistant
+- The 8 official projects on Jairaj's resume are:
+  1. UAV Flight Controller: PCB & Embedded Firmware
+  2. Self-Hosted Edge Media Cloud
+  3. IoT Smart Home Automation with Voice Control
+  4. IoT Environmental Telemetry Node
+  5. Ultrasonic Obstacle-Sensing Radar
+  6. PWM Motor Drive System for an RC Vehicle
+  7. ARCHIE: LLM-Powered Portfolio Assistant
+  8. ARM Cortex-M4 Register-Level GPIO Drivers
 - Active Portfolio Subsystem:
   - My Cloud: Self-hosted Photos, Videos & Music cloud running on a Motorola Moto G 5G (Termux, Python, Flask, Waitress, SQLite, Cloudflare Quick Tunnel, GitHub cloud-state branch) accessed directly from /cloud/ on this portfolio.
 
@@ -158,84 +154,66 @@ function buildFallbackReply(prompt, activeContext, history = []) {
     };
   }
 
-  // Quadcopter Flight Controller
-  if (normalized.includes('quadcopter') || normalized.includes('flight controller')) {
-    const p = projects.find(x => x.id === 'quadcopter-flight-controller');
+  // UAV Flight Controller
+  if (normalized.includes('quadcopter') || normalized.includes('uav') || normalized.includes('drone') || normalized.includes('flight controller')) {
+    const p = projects.find(x => x.id === 'uav-flight-controller');
     return {
-      reply: `Quadcopter Flight Controller (${p.category}):\n\n• Sole developer across schematic, PCB, and firmware bring-up for a quadcopter flight controller.\n• Tech Stack: Embedded Firmware, PCB Design, STM32, C/C++, IMU.\n• Tested firmware behaviour directly on physical hardware.`,
-      context: 'quadcopter-flight-controller'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'uav-flight-controller'
     };
   }
 
-  // STM32 Bare-Metal
-  if (normalized.includes('stm32') || normalized.includes('baremetal') || normalized.includes('bare-metal') || normalized.includes('register') || normalized.includes('blackpill')) {
-    const p = projects.find(x => x.id === 'stm32-baremetal-drivers');
+  // ARM Cortex-M4 / STM32 Bare-Metal
+  if (normalized.includes('stm32') || normalized.includes('cortex') || normalized.includes('gpio') || normalized.includes('baremetal') || normalized.includes('bare-metal') || normalized.includes('register') || normalized.includes('blackpill')) {
+    const p = projects.find(x => x.id === 'arm-cortex-m4-gpio-drivers');
     return {
-      reply: `STM32 Bare-Metal GPIO & Button Input Drivers (${p.category}):\n\n• Wrote LED-blink and button-input drivers for the STM32F411 (BlackPill) using direct register manipulation only, with no HAL or CMSIS.\n• Verified peripheral behaviour against the reference manual register map.`,
-      context: 'stm32-baremetal-drivers'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'arm-cortex-m4-gpio-drivers'
     };
   }
 
-  // ESP32 RC Car
-  if (normalized.includes('rc car') || normalized.includes('motor control') || normalized.includes('tb6612') || normalized.includes('drv8833')) {
-    const p = projects.find(x => x.id === 'esp32-rc-car');
+  // PWM Motor Drive System for an RC Vehicle
+  if (normalized.includes('rc car') || normalized.includes('rc vehicle') || normalized.includes('motor') || normalized.includes('pwm') || normalized.includes('tb6612') || normalized.includes('drv8833')) {
+    const p = projects.find(x => x.id === 'pwm-motor-drive-rc-vehicle');
     return {
-      reply: `ESP32-Based RC Car (${p.category}):\n\n• Implemented PWM-based DC motor control using TB6612FNG/DRV8833 drivers with Blynk remote control.\n• Debugged driver and timing issues through incremental functional testing.`,
-      context: 'esp32-rc-car'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'pwm-motor-drive-rc-vehicle'
     };
   }
 
-  // IoT Weather Station
-  if (normalized.includes('weather') || normalized.includes('thingspeak') || normalized.includes('dht22') || normalized.includes('matlab')) {
-    const p = projects.find(x => x.id === 'iot-weather-station');
+  // IoT Environmental Telemetry Node
+  if (normalized.includes('weather') || normalized.includes('telemetry') || normalized.includes('environmental') || normalized.includes('thingspeak') || normalized.includes('dht22')) {
+    const p = projects.find(x => x.id === 'iot-environmental-telemetry-node');
     return {
-      reply: `IoT Weather Station & Cloud Dashboard (${p.category}):\n\n• Built DHT22 sensing with Wi-Fi upload to a ThingSpeak dashboard and threshold-based email alerts.\n• Analysed the logged telemetry data in MATLAB.`,
-      context: 'iot-weather-station'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'iot-environmental-telemetry-node'
     };
   }
 
-  // Radar
-  if (normalized.includes('radar') || normalized.includes('ultrasonic') || normalized.includes('servo')) {
-    const p = projects.find(x => x.id === 'ultrasonic-radar-system');
+  // Ultrasonic Obstacle-Sensing Radar
+  if (normalized.includes('radar') || normalized.includes('ultrasonic') || normalized.includes('servo') || normalized.includes('obstacle')) {
+    const p = projects.find(x => x.id === 'ultrasonic-obstacle-sensing-radar');
     return {
-      reply: `Ultrasonic Radar System (${p.category}):\n\n• Built a servo-driven ultrasonic radar sweep on ESP32 in C++.\n• Debugged sensor-noise and timing issues to produce a reliable distance-vs-angle scan.`,
-      context: 'ultrasonic-radar-system'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'ultrasonic-obstacle-sensing-radar'
     };
   }
 
-  // Voice-Controlled Home Automation (ESP8266 + SinricPro)
-  if (normalized.includes('esp8266') || normalized.includes('sinric') || normalized.includes('alexa') || normalized.includes('google assistant') || normalized.includes('voice')) {
-    const p = projects.find(x => x.id === 'esp8266-voice-home-automation');
+  // IoT Smart Home Automation with Voice Control
+  if (normalized.includes('home automation') || normalized.includes('smart home') || normalized.includes('esp8266') || normalized.includes('sinric') || normalized.includes('alexa') || normalized.includes('google assistant') || normalized.includes('voice') || normalized.includes('blynk')) {
+    const p = projects.find(x => x.id === 'iot-smart-home-automation');
     return {
-      reply: `ESP8266 Voice-Controlled Home Automation (${p.category}):\n\n• ${p.highlights[0]}`,
-      context: 'esp8266-voice-home-automation'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'iot-smart-home-automation'
     };
   }
 
-  // Home Automation
-  if (normalized.includes('home automation')) {
-    const p = projects.find(x => x.id === 'esp32-home-automation');
+  // Self-Hosted Edge Media Cloud
+  if (normalized.includes('edge media') || normalized.includes('media cloud') || normalized.includes('media server') || normalized.includes('termux') || normalized.includes('flask')) {
+    const p = projects.find(x => x.id === 'self-hosted-edge-media-cloud');
     return {
-      reply: `ESP32 Home Automation System (${p.category}):\n\n• Developed remote monitoring and control through the Blynk app over Wi-Fi.\n• Tested connectivity and command reliability under real network conditions.`,
-      context: 'esp32-home-automation'
-    };
-  }
-
-  // Personal Mobile Media Server
-  if (normalized.includes('media server') || normalized.includes('mobile media') || normalized.includes('adb') || normalized.includes('music-app')) {
-    const p = projects.find(x => x.id === 'personal-mobile-media-server');
-    return {
-      reply: `Personal Mobile Media Server (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
-      context: 'personal-mobile-media-server'
-    };
-  }
-
-  // AI Industrial Chatbot
-  if (normalized.includes('chatbot') || normalized.includes('groq') || normalized.includes('qwen') || normalized.includes('pdf') || normalized.includes('619') || normalized.includes('rag')) {
-    const p = projects.find(x => x.id === 'ai-industrial-chatbot');
-    return {
-      reply: `AI Industrial Chatbot – PDF Knowledge Retrieval (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
-      context: 'ai-industrial-chatbot'
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
+      context: 'self-hosted-edge-media-cloud'
     };
   }
 
@@ -243,26 +221,8 @@ function buildFallbackReply(prompt, activeContext, history = []) {
   if (normalized.includes('archie') || normalized.includes('holographic') || normalized.includes('assistant')) {
     const p = projects.find(x => x.id === 'archie-portfolio-assistant');
     return {
-      reply: `ARCHIE – Portfolio AI Assistant (${p.category}):\n\n• ${p.highlights[0]}`,
+      reply: `${p.title} (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
       context: 'archie-portfolio-assistant'
-    };
-  }
-
-  // BUNNY (Termux automation on Moto G 5G)
-  if (normalized.includes('bunny') || normalized.includes('termux') || normalized.includes('telegram')) {
-    const p = projects.find(x => x.id === 'bunny-assistant-server');
-    return {
-      reply: `BUNNY — Personal Assistant Server (${p.category}):\n\n• ${p.highlights[0]}\n• ${p.highlights[1]}`,
-      context: 'bunny-assistant-server'
-    };
-  }
-
-  // NARADH
-  if (normalized.includes('naradh') || normalized.includes('router') || normalized.includes('task router')) {
-    const p = projects.find(x => x.id === 'naradh-ai-task-router');
-    return {
-      reply: `NARADH — Personal AI Task Router (${p.category}):\n\n• Built a full-stack app in Node.js/Express, SQLite, and Google Gemini API.\n• Analyses incoming prompts and routes them to the most suitable of 8 AI platforms using Gemini API intent classification.`,
-      context: 'naradh-ai-task-router'
     };
   }
 
@@ -312,7 +272,7 @@ function buildFallbackReply(prompt, activeContext, history = []) {
   }
 
   return {
-    reply: `I can help with Jairaj’s profile, objective, education (Keshav Memorial College of Engineering), 12 resume projects, technical skills, training & certifications, and contact details.`,
+    reply: `I can help with Jairaj’s profile, objective, education (Keshav Memorial College of Engineering), 8 resume projects, technical skills, training & certifications, and contact details.`,
     context: null
   };
 }
