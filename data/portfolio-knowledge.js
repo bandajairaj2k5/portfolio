@@ -159,19 +159,19 @@ export const portfolioKnowledge = {
     },
     {
       id: 'archie-portfolio-assistant',
-      title: 'ARCHIE: LLM-Powered Portfolio Assistant',
+      title: 'ARCHIE: Portfolio Chat Assistant',
       category: 'Personal Project',
-      tech: ['JavaScript', 'Gemini API'],
+      tech: ['JavaScript'],
       highlights: [
         'A chat assistant on my portfolio website that answers questions about my work.',
-        'Connected a JavaScript web interface to Google’s Gemini model to generate the replies.'
+        'Built in JavaScript; the live site picks scripted replies that match the visitor’s question.'
       ],
       detail: {
         overview: 'A chat assistant on my portfolio website that answers questions about my work.',
-        solution: 'Connected a JavaScript web interface to Google’s Gemini model to generate the replies.',
+        solution: 'Built in JavaScript; the live site picks scripted replies that match the visitor’s question.',
         hardware: ['Web Browser'],
-        software: ['JavaScript', 'Gemini API'],
-        challenges: 'Connecting the web interface to Google’s Gemini model while keeping replies grounded in portfolio data.',
+        software: ['JavaScript'],
+        challenges: 'Matching visitor questions accurately to scripted replies and maintaining conversation context in JavaScript.',
         results: 'Interactive chat assistant on the portfolio website answering questions about Jairaj’s work.'
       }
     },

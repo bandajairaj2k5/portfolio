@@ -21,7 +21,7 @@ PERSONALITY & BEHAVIOR:
   4. IoT Environmental Telemetry Node
   5. Ultrasonic Obstacle-Sensing Radar
   6. PWM Motor Drive System for an RC Vehicle
-  7. ARCHIE: LLM-Powered Portfolio Assistant
+  7. ARCHIE: Portfolio Chat Assistant
   8. ARM Cortex-M4 Register-Level GPIO Drivers
 - Active Portfolio Subsystem:
   - My Cloud: Self-hosted Photos, Videos & Music cloud running on a Motorola Moto G 5G (Termux, Python, Flask, Waitress, SQLite, Cloudflare Quick Tunnel, GitHub cloud-state branch) accessed directly from /cloud/ on this portfolio.

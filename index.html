@@ -980,7 +980,7 @@
               </div>
               <div class="resume-col">
                 <h4>Projects</h4>
-                <p>UAV Flight Controller: PCB &amp; Embedded Firmware, Self-Hosted Edge Media Cloud, IoT Smart Home Automation with Voice Control, IoT Environmental Telemetry Node, Ultrasonic Obstacle-Sensing Radar, PWM Motor Drive System for an RC Vehicle, ARCHIE: LLM-Powered Portfolio Assistant, ARM Cortex-M4 Register-Level GPIO Drivers</p>
+                <p>UAV Flight Controller: PCB &amp; Embedded Firmware, Self-Hosted Edge Media Cloud, IoT Smart Home Automation with Voice Control, IoT Environmental Telemetry Node, Ultrasonic Obstacle-Sensing Radar, PWM Motor Drive System for an RC Vehicle, ARCHIE: Portfolio Chat Assistant, ARM Cortex-M4 Register-Level GPIO Drivers</p>
                 <h4>Training &amp; Certifications</h4>
                 <p>ROBO AI (My Equation, Jul–Sep 2026), JIJNASA National Event (2024), Aigen Labs (2024), Outskill (2026), KMCE Hackathon (2024)</p>
               </div>
@@ -989,7 +989,7 @@
         </div>
         <div class="resume-actions">
           <p class="resume-note" id="resume-note"></p>
-          <a href="assets/resume/Banda_Jairaj_Resume.pdf?v=20261225" class="btn btn-primary" id="resume-download-btn" download="Banda_Jairaj_Resume.pdf">Download Resume</a>
+          <a href="assets/resume/Banda_Jairaj_Resume.pdf?v=20261225b" class="btn btn-primary" id="resume-download-btn" download="Banda_Jairaj_Resume.pdf">Download Resume</a>
         </div>
       </div>
     </div>
@@ -1367,18 +1367,18 @@
       },
       {
         id: 'archie-portfolio-assistant',
-        title: 'ARCHIE: LLM-Powered Portfolio Assistant',
-        shortDesc: 'A chat assistant on my portfolio website that answers questions about my work. Connected a JavaScript web interface to Google’s Gemini model to generate the replies.',
-        tags: ['JavaScript', 'Gemini API'],
+        title: 'ARCHIE: Portfolio Chat Assistant',
+        shortDesc: 'A chat assistant on my portfolio website that answers questions about my work. Built in JavaScript; the live site picks scripted replies that match the visitor’s question.',
+        tags: ['JavaScript'],
         detail: {
           overview: 'A chat assistant on my portfolio website that answers questions about my work.',
           problem: 'Helping portfolio visitors ask direct questions about my projects and background.',
-          solution: 'Connected a JavaScript web interface to Google’s Gemini model to generate the replies.',
+          solution: 'Built in JavaScript; the live site picks scripted replies that match the visitor’s question.',
           hardware: ['Web Browser'],
-          software: ['JavaScript', 'Gemini API'],
-          challenges: 'Connecting the web interface to Google’s Gemini model while keeping replies grounded in portfolio data.',
+          software: ['JavaScript'],
+          challenges: 'Matching visitor questions accurately to scripted replies and maintaining conversation context in JavaScript.',
           results: 'Interactive chat assistant on the portfolio website answering questions about my work.',
-          learned: 'Integrating Google’s Gemini model with a JavaScript web interface.'
+          learned: 'Building a JavaScript chat interface and keyword/context-based scripted reply matching.'
         }
       },
       {
@@ -1787,7 +1787,7 @@
 
       if (normalized.includes('archie') || normalized.includes('holographic') || normalized.includes('assistant')) {
         activeProjectContext = 'archie-portfolio-assistant';
-        return 'ARCHIE: LLM-Powered Portfolio Assistant (Personal Project):\n\n• A chat assistant on my portfolio website that answers questions about my work.\n• Connected a JavaScript web interface to Google’s Gemini model to generate the replies.\n\n(Ask "details of it" for full breakdown!)';
+        return 'ARCHIE: Portfolio Chat Assistant (Personal Project):\n\n• A chat assistant on my portfolio website that answers questions about my work.\n• Built in JavaScript; the live site picks scripted replies that match the visitor’s question.\n\n(Ask "details of it" for full breakdown!)';
       }
 
       if (normalized.includes('my cloud') || normalized.includes('moto g') || normalized.includes('5g') || normalized.includes('photos') || normalized.includes('music') || normalized.includes('cloud')) {
